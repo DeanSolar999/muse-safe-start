@@ -70,7 +70,9 @@ transition:background .25s ease,color .25s ease,border-color .25s ease}
 .btn-gold:hover{background:linear-gradient(180deg,#f2d98c,var(--gold-bright))}
 .btn-ghost{background:rgba(13,21,38,.55); color:var(--ink); border:1px solid var(--line)}
 .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright)}
-.hero-meta{display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:52px; padding-top:20px;
+.hero-invite{margin:24px 0 0; color:var(--ink2); font-size:.96rem; max-width:38em}
+.hero-invite a{font-weight:700; text-decoration:underline; text-underline-offset:4px}
+.hero-meta{display:flex; flex-wrap:wrap; gap:10px 34px; margin-top:34px; padding-top:20px;
 border-top:1px solid var(--line); color:var(--ink3); font-size:.9rem; max-width:640px}
 .hero-meta b{color:var(--gold-bright); font-family:var(--latin); font-weight:700; margin-right:8px}
 .hero-side{position:absolute; z-index:2; right:26px; top:50%; transform:translateY(-50%);
@@ -166,6 +168,13 @@ transition:all .25s ease}
 .done-btn:hover{border-color:var(--gold); color:var(--gold-bright)}
 .step.done .done-btn{background:linear-gradient(180deg,var(--gold-bright),var(--gold));
 color:#1d1503; border-color:var(--gold-bright)}
+.contrast{border-top:1px dashed var(--gold-line); padding-top:12px; margin:0 0 16px; font-size:.95rem}
+.contrast b{color:var(--gold-bright)}
+.step-feedback{display:none}
+.step.done .step-feedback{display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+margin:18px 0 0; color:var(--gold-bright); font-weight:700; line-height:1.6}
+.step-feedback::before{content:""; flex:none; width:16px; height:16px; border-radius:50%;
+border:3px solid var(--gold-bright); box-shadow:0 0 14px rgba(232,199,102,.65)}
 </style>
 </head>
 <body>
@@ -288,9 +297,10 @@ html{scroll-behavior:auto}
 <a class="btn btn-gold" href="#quest">開始闖關</a>
 <a class="btn btn-ghost" href="#generator">直接做我的設定提示詞</a>
 </div>
+<p class="hero-invite">還沒有 Muse？<a href="#invite">先用邀請連結加入，48 小時內到設定兌換邀請碼 7UTC4F</a>，再回來填設定，順序才不會錯。</p>
 <div class="hero-meta">
 <span><b>05</b>份設定檔，五位獵人</span>
-<span><b>10</b>分鐘走完</span>
+<span><b>10–15</b>分鐘，也可以先跳到生成器</span>
 <span><b>01</b>份專屬提示詞帶回家</span>
 </div>
 </div>
@@ -315,7 +325,7 @@ html{scroll-behavior:auto}
 <div class="progress-row" role="status" aria-live="polite">
 <div class="rings" id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="txt"><b id="progressText">任務進度：還沒開始，先從第 1 關來吧</b><br>
-完成一關，首屏鎖鏈就亮起一環。</div>
+完成一關，這裡的小環和首屏鎖鏈都會亮起一環，每一關旁邊也會出現完成提示。</div>
 <div class="progress-num"><span id="progressNum">0</span><small> / 5</small></div>
 </div>
 
@@ -335,13 +345,15 @@ html{scroll-behavior:auto}
 <div class="metaphor">
 <h4>換成你的夥伴</h4>
 <p>把稱呼、身分、平常最花時間的事講清楚，它才不會每次都從零開始猜。方向對了，後面每一關都順。</p>
-<div class="example"><b>範例這樣寫</b>
+<p class="contrast"><b>分清楚：</b>USER.md 管「你現在是誰、忙什麼」；要長期記住的習慣和目標放第 4 關 MEMORY.md，同一件事不用寫兩次。</p>
+<div class="example"><b>範例這樣寫（這是團長的範例，換成你自己的）</b>
 叫我團長，我是阿定，曜日羽球團團長
 平常最花時間在排行程、管社群和做報表
 時間一律用台北時間 UTC+8</div>
 </div>
 </div>
 <button class="done-btn" type="button" data-done>完成這關</button>
+<p class="step-feedback" data-feedback aria-live="polite"></p>
 </div>
 </article>
 
@@ -359,13 +371,15 @@ html{scroll-behavior:auto}
 <div class="metaphor">
 <h4>換成你的夥伴</h4>
 <p>你希望它像朋友、像助理，還是像老師？回答要短還是要詳細？先講好，之後就不用每次糾正它的講話方式。</p>
-<div class="example"><b>範例這樣寫</b>
+<p class="contrast"><b>分清楚：</b>SOUL.md 管「它怎麼說話」；它叫什麼名字、是什麼角色，是下一關 IDENTITY.md 的事，兩關不要混在一起寫。</p>
+<div class="example"><b>範例這樣寫（這是團長的範例，換成你自己的）</b>
 一律繁體中文，中英文和數字之間加半形空格
 語氣像可靠夥伴，自然、直接、有行動力
 回覆精簡扼要，不要制式客套話</div>
 </div>
 </div>
 <button class="done-btn" type="button" data-done>完成這關</button>
+<p class="step-feedback" data-feedback aria-live="polite"></p>
 </div>
 </article>
 
@@ -383,13 +397,15 @@ html{scroll-behavior:auto}
 <div class="metaphor">
 <h4>換成你的夥伴</h4>
 <p>幫它取個名字、定個角色，它回話會更進入狀況，你用起來也更像在跟一個夥伴共事，而不是對著一台機器打字。</p>
-<div class="example"><b>範例這樣寫</b>
+<p class="contrast"><b>分清楚：</b>IDENTITY.md 管「它叫什麼名字、是什麼角色」；它怎麼說話的語氣，上一關 SOUL.md 已經定好了。</p>
+<div class="example"><b>範例這樣寫（這是團長的範例，換成你自己的）</b>
 你的名字叫酷拉皮卡
 你是我的個人 AI 助理，負責調度、彙整和品質把關
-能分工的事就交給子代理平行處理，你負責最後檢查</div>
+能分工的事就交給子代理平行處理（子代理就是把大任務拆給幾個小幫手平行處理），你負責最後檢查</div>
 </div>
 </div>
 <button class="done-btn" type="button" data-done>完成這關</button>
+<p class="step-feedback" data-feedback aria-live="polite"></p>
 </div>
 </article>
 
@@ -407,13 +423,15 @@ html{scroll-behavior:auto}
 <div class="metaphor">
 <h4>換成你的夥伴</h4>
 <p>你的習慣、家裡的事、長期在追的目標，寫進長期記憶。下次打開，它還記得，不用每場對話都重新自我介紹一次。</p>
-<div class="example"><b>範例這樣寫</b>
+<p class="contrast"><b>分清楚：</b>MEMORY.md 管「要長期記住的習慣和目標」；你現在的身分和忙什麼，放第 1 關 USER.md 就好，同一件事不用寫兩次。</p>
+<div class="example"><b>範例這樣寫（這是團長的範例，換成你自己的）</b>
 飲食是去鹽不沾醬的低鈉習慣
 家裡有一隻邊境牧羊犬 Hana
 財務相關的事一律集中處理，不跟一般檔案混放</div>
 </div>
 </div>
 <button class="done-btn" type="button" data-done>完成這關</button>
+<p class="step-feedback" data-feedback aria-live="polite"></p>
 </div>
 </article>
 
@@ -431,13 +449,14 @@ html{scroll-behavior:auto}
 <div class="metaphor">
 <h4>換成你的夥伴</h4>
 <p>哪些小事可以直接做、哪些大事一定要先經過你同意，都寫在這裡。規矩先講清楚，它才敢放手幫你做事，你也才敢真的把事情交給它。</p>
-<div class="example"><b>範例這樣寫</b>
+<div class="example"><b>範例這樣寫（這是團長的範例，換成你自己的）</b>
 日常小事直接做，不用反覆問方向
 討論和評估的時候只給分析，先不要動手
 寄信、花錢、刪東西、改行程、對外發布之前，一定要先問我</div>
 </div>
 </div>
 <button class="done-btn" type="button" data-done>完成這關</button>
+<p class="step-feedback" data-feedback aria-live="polite"></p>
 </div>
 </article>
 
@@ -448,7 +467,7 @@ html{scroll-behavior:auto}
 <section aria-label="安全規則">
 <div class="sec-head"><span class="no">CHAPTER 02</span>
 <h2>安全上手的核心：先問，再動手</h2></div>
-<p class="lead">就像酷拉皮卡的誓約，安全不是靠限制它變弱，而是靠<b>規矩寫得夠清楚</b>。Muse 跟寫程式用的 Claude Code 不一樣：這邊<b>沒有要你去改什麼系統設定檔，也不用背一串危險指令黑名單</b>。在 Muse，安全是靠兩件事把關 — 你在 AGENTS.md 寫明的<b>事前確認規則</b>，加上每個工具<b>連接器</b>的授權範圍。兩件事都做好，就能放心讓它幫忙。</p>
+<p class="lead">就像酷拉皮卡的誓約，安全不是靠限制它變弱，而是靠<b>規矩寫得夠清楚</b>。你不用改什麼系統設定檔，也不用背一串危險指令。在 Muse，安全是靠兩件事把關 — 你在 AGENTS.md 寫明的<b>事前確認規則</b>，加上每個工具<b>連接器</b>（就是讓 AI 能用你的信箱、行事曆等工具的開關）的授權範圍。兩件事都做好，就能放心讓它幫忙。<b>放心：貼上這份設定不會自動連接你的信箱或行事曆，工具要你另外一個一個授權才會開。</b></p>
 
 <div class="safety-panel">
 <div class="safety-grid">
@@ -472,7 +491,7 @@ html{scroll-behavior:auto}
 <ul class="ask-list">
 <li><span class="ok">原則</span><span>只連你真的會用到的工具，沒用到的先不要開</span></li>
 <li><span class="ok">原則</span><span>先給「讀取」就好，寫入和寄送類的權限，確認規則寫好再開</span></li>
-<li><span class="ok">原則</span><span>邀請碼、密碼、API 金鑰這類秘密，不要貼在對話裡分享給別人</span></li>
+<li><span class="ok">原則</span><span>邀請碼、密碼、API 金鑰（就是一組不能外流的密碼鑰匙）這類秘密，不要貼在對話裡分享給別人</span></li>
 <li><span class="ok">原則</span><span>重要的事，它可以主動提醒你，但動手前一樣先問</span></li>
 </ul>
 </div>
@@ -497,13 +516,15 @@ html{scroll-behavior:auto}
 <fieldset>
 <legend><span class="n">壹</span>你是誰<span class="lfile">USER.MD ・ 小傑</span></legend>
 <label class="f"><span>希望 AI 怎麼稱呼你</span>
-<input type="text" id="fCall" placeholder="例如：團長、小安"></label>
+<input type="text" id="fCall" placeholder="例如：小安、安安"></label>
 <label class="f"><span>你的名字和身分</span>
-<input type="text" id="fWho" placeholder="例如：我是阿定，曜日羽球團團長"></label>
+<input type="text" id="fWho" placeholder="例如：我是小安，在咖啡店工作，下班後在學插畫"></label>
+<label class="f"><span>你所在的時區 <small>（預設台北時間，不在台灣再改）</small></span>
+<input type="text" id="fTimezone" value="台北時間 UTC+8" placeholder="例如：台北時間 UTC+8"></label>
 <label class="f"><span>平常最花時間在哪些事上 <small>（一行一件，或用頓號隔開）</small></span>
-<textarea id="fBusy" placeholder="例如：排行程、管社群、做報表、回信"></textarea></label>
+<textarea id="fBusy" placeholder="例如：排班表、回客人訊息、整理訂單、學插畫"></textarea></label>
 <label class="f"><span>最希望 AI 幫你處理哪些事</span>
-<textarea id="fHelp" placeholder="例如：整理報表、寫信件草稿、排行程、提醒重要的事"></textarea></label>
+<textarea id="fHelp" placeholder="例如：整理班表、寫回覆草稿、排讀書計畫、提醒繳費期限"></textarea></label>
 </fieldset>
 
 <fieldset>
@@ -532,8 +553,8 @@ html{scroll-behavior:auto}
 
 <fieldset>
 <legend><span class="n">參</span>給助理一個身分<span class="lfile">IDENTITY.MD ・ 奇犽</span></legend>
-<label class="f"><span>你想幫 AI 助理取什麼名字 <small>（留空就先叫「我的 AI 助理」）</small></span>
-<input type="text" id="fAiName" placeholder="例如：酷拉皮卡、小幫手"></label>
+<label class="f"><span>你想幫 AI 助理取什麼名字 <small>（留空就先不取名，之後再決定）</small></span>
+<input type="text" id="fAiName" placeholder="例如：小幫手、阿光"></label>
 <label class="f"><span>它的角色</span>
 <select id="fRole">
 <option value="我的個人 AI 助理，負責拆解任務、調度、彙整和品質把關">個人助理：調度、彙整、把關</option>
@@ -546,7 +567,7 @@ html{scroll-behavior:auto}
 <fieldset>
 <legend><span class="n">肆</span>要它長期記住的事<span class="lfile">MEMORY.MD ・ 庫洛洛</span></legend>
 <label class="f"><span>你的習慣、家裡的事、長期目標 <small>（一行一件）</small></span>
-<textarea id="fMemory" placeholder="例如：&#10;時間一律用台北時間&#10;飲食去鹽不沾醬&#10;財務相關的事集中處理"></textarea></label>
+<textarea id="fMemory" placeholder="例如：&#10;喜歡早上先喝咖啡再開始工作&#10;家裡有一隻貓叫布丁&#10;今年想考到插畫相關證照"></textarea></label>
 </fieldset>
 
 <fieldset>
@@ -597,7 +618,7 @@ html{scroll-behavior:auto}
 <button class="btn btn-line" type="button" id="dlBtn">下載成文字檔</button>
 </div>
 <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
-<p class="gen-tip">複製後，打開 Muse 開一個新對話，把整段貼上送出。它會先複述一次它理解的設定，你確認沒問題，它就會照這份設定開始幫你做事。之後哪裡不順，回來改答案、重新複製貼上就好。</p>
+<p class="gen-tip">複製後，打開 Muse 開一個新對話，把整段貼上送出。它會把設定分別寫進五份檔案，最後用三到五句複述重點；你確認沒問題再回覆它，設定就正式生效。之後哪裡不順，回來改答案、重新複製貼上就好。</p>
 </div>
 
 </div>
@@ -605,7 +626,7 @@ html{scroll-behavior:auto}
 </section>
 
 <!-- ===================== INVITE ===================== -->
-<div class="invite">
+<div class="invite" id="invite">
 <h2>還沒有 Muse？用團長的邀請碼加入</h2>
 <p>用下面的連結加入 Muse，在加入後 <b>48 小時內</b>到「設定」兌換邀請碼，我們<b>雙方各得 10 億枚 Muse 代幣</b>。加入後回來這頁，照著闖關和生成器走一次，你的 AI 環境就設好了。</p>
 <div class="code-row">
@@ -850,12 +871,13 @@ var msgs = [
 "任務進度：5 關全過，鎖鏈全亮！接著去下面鍛造你的提示詞吧"
 ];
 function refreshProgress(){
-var done = 0;
+var done = steps.filter(function(s){ return s.classList.contains("done");}).length;
 steps.forEach(function(s, i){
 var on = s.classList.contains("done");
-if(on) done++;
 if(ringDots[i]) ringDots[i].classList.toggle("on", on);
 if(castLinks[i]) castLinks[i].classList.toggle("is-done", on);
+var fb = s.querySelector("[data-feedback]");
+if(fb) fb.textContent = on? "這一環亮起了 · 目前完成 " + done + " / 5" + (done === 5? "，鎖鏈全亮，接著去下面鍛造你的提示詞吧": ""): "";
 });
 num.textContent = done;
 ptxt.textContent = msgs[done];
@@ -906,10 +928,10 @@ document.getElementById("askChips").querySelectorAll(".chip").forEach(function(c
 document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(c){ c.addEventListener("click", function(){ toggleChip(c, false);});});
 
 function build(){
-var call = val("fCall"), who = val("fWho");
+var call = val("fCall"), who = val("fWho"), timezone = val("fTimezone");
 var busy = lines(val("fBusy")), help = lines(val("fHelp"));
 var lang = val("fLang"), tone = segValue("toneSeg","data-tone"), len = val("fLen");
-var aiName = val("fAiName") || "我的 AI 助理";
+var aiName = val("fAiName");
 var role = val("fRole");
 var memory = lines(val("fMemory"));
 var work = segValue("workSeg","data-work");
@@ -917,63 +939,82 @@ var asks = pressedValues("askChips","data-ask");
 var tools = pressedValues("toolChips","data-tool");
 
 var out = [];
-out.push("你好，這是我的個人 AI 設定。請幫我照下面的分流記好，之後都照這份設定跟我一起工作。存好之後，先複述一次你理解的重點，等我確認沒問題再開始。");
+out.push("你好，這是我的個人 AI 設定。請把下面設定分別寫進對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md，寫好後只在最後用三到五句複述：你會怎麼稱呼我、你會用什麼語氣跟我說話、哪些事你會先問我。等我確認後，這份設定才正式生效。");
+function section(title, items){
+if(!items.length) return;
 out.push("");
-out.push("");
-out.push("・稱呼我：" + (call || "（我之後再告訴你）"));
-out.push("・我是誰：" + (who || "（我之後再補上）"));
-out.push("・我平常最花時間在這些事上：");
-out.push(busy.length? busy.map(function(s){ return "　・" + s;}).join("\n"): "　・（之後再慢慢告訴你）");
-out.push("・最希望你幫我處理這些事：");
-out.push(help.length? help.map(function(s){ return "　・" + s;}).join("\n"): "　・（之後再慢慢告訴你）");
-out.push("");
-out.push("");
-out.push("・一律用" + lang + "跟我說話");
-out.push("・語氣：" + tone);
-out.push("・回答長度：" + len);
-out.push("・不要用制式客套話，講人話就好");
-out.push("");
-out.push("");
-out.push("・你的名字叫：" + aiName);
-out.push("・你的角色是：" + role);
-out.push("・遇到比較大的任務，可以拆給子代理平行處理，你負責調度、彙整和最後把關");
-out.push("");
-out.push("");
-out.push(memory.length? memory.map(function(s){ return "・" + s;}).join("\n"): "・（目前還沒有，之後相處時慢慢記）");
-out.push("・上面這些是我希望你長期記住的事，不要每次對話都問我一次");
-out.push("");
-out.push("");
-out.push("・做事方式：" + work);
-out.push("・我討論、評估事情的時候，先只給我分析，不要自己動手執行");
-out.push("・重要的事可以主動提醒我，但動手前要先問");
+out.push("【" + title + "】");
+items.forEach(function(line){ out.push(line);});
+}
+
+var userItems = [];
+if(call) userItems.push("・稱呼我：" + call);
+if(who) userItems.push("・我是誰：" + who);
+if(timezone) userItems.push("・我所在的時區：" + timezone + "，時間一律用這個時區");
+if(busy.length){
+userItems.push("・我平常最花時間在這些事上：");
+busy.forEach(function(x){ userItems.push("　・" + x);});
+}
+if(help.length){
+userItems.push("・最希望你幫我處理這些事：");
+help.forEach(function(x){ userItems.push("　・" + x);});
+}
+section("USER.md｜我是誰", userItems);
+
+var soulItems = [];
+if(lang) soulItems.push("・一律用" + lang + "跟我說話");
+if(tone) soulItems.push("・語氣：" + tone);
+if(len) soulItems.push("・回答長度：" + len);
+soulItems.push("・不要用制式客套話，講人話就好");
+section("SOUL.md｜說話方式", soulItems);
+
+var identityItems = [];
+if(aiName) identityItems.push("・你的名字叫：" + aiName);
+if(role) identityItems.push("・你的角色是：" + role);
+identityItems.push("・遇到比較大的任務，可以拆給子代理平行處理（子代理就是把大任務拆給幾個小幫手平行處理），你負責調度、彙整和最後把關");
+section("IDENTITY.md｜你的身分", identityItems);
+
+var memoryItems = [];
+if(memory.length){
+memory.forEach(function(x){ memoryItems.push("・" + x);});
+memoryItems.push("・上面這些是我希望你長期記住的事，不要每次對話都問我一次");
+}
+section("MEMORY.md｜長期記住的事", memoryItems);
+
+/* 安全規則區塊永遠保留 */
+var agentsItems = [];
+if(work) agentsItems.push("・做事方式：" + work);
+agentsItems.push("・我討論、評估事情的時候，先只給我分析，不要自己動手執行");
+agentsItems.push("・重要的事可以主動提醒我，但動手前要先問");
 if(asks.length){
-out.push("・以下這些事，一定要先問過我、我同意了才能做：");
-out.push(asks.map(function(s){ return "　・" + s;}).join("\n"));
+agentsItems.push("・以下這些事，一定要先問過我、我同意了才能做：");
+asks.forEach(function(x){ agentsItems.push("　・" + x);});
 } else {
-out.push("・只要是會影響到別人的事，都先問過我再做");
+agentsItems.push("・只要是會影響到別人的事，都先問過我再做");
 }
-out.push("・密碼、邀請碼、API 金鑰這類秘密，不要寫進設定檔，也不要對外透露");
-out.push("");
-out.push("");
+agentsItems.push("・密碼、邀請碼、API 金鑰（就是一組不能外流的密碼鑰匙）這類秘密，不要寫進設定檔，也不要對外透露");
+section("AGENTS.md｜做事規則與安全線", agentsItems);
+
+var toolItems = [];
 if(tools.length){
-out.push("・我想連接這些工具：" + tools.join("、"));
-out.push("・一開始先以「讀取」為主；要寄送、寫入或更動資料時，照上面 AGENTS.md 的事前確認規則先問我");
+toolItems.push("・我想連接這些工具（連接器就是讓 AI 能用信箱、行事曆等工具的開關）：" + tools.join("、"));
+toolItems.push("・貼上這份設定不會自動連接這些工具，我會另外一個一個授權給你；還沒授權的，先不要假設你看得到");
+toolItems.push("・一開始先以「讀取」為主；要寄送、寫入或更動資料時，照上面 AGENTS.md 的事前確認規則先問我");
 } else {
-out.push("・我目前先不連接任何工具，先用對話幫我就好；之後需要時，我會再一個一個授權給你");
+toolItems.push("・我目前先不連接任何工具（連接器就是讓 AI 能用信箱、行事曆等工具的開關），先用對話幫我就好；之後需要時，我會再一個一個授權給你");
 }
-out.push("");
-out.push("最後，請你用三到五句話複述：你會怎麼稱呼我、你會用什麼語氣跟我說話、哪些事你會先問我。等我回覆確認，這份設定就正式生效。");
+section("連接器｜工具授權", toolItems);
 
 $("promptOut").textContent = out.join("\n");
 
-var checks = [!!call,!!who, busy.length > 0, help.length > 0,!!val("fAiName"),
+var checks = [!!call,!!who, busy.length > 0, help.length > 0,!!aiName,
 memory.length > 0, asks.length > 0, tools.length > 0];
 var pct = Math.round(checks.filter(Boolean).length / checks.length * 100);
 $("meterBar").style.width = pct + "%";
 $("meterText").textContent = "完成度 " + pct + "%" + (pct === 100? "，你的設定很完整了": "");
 }
 
-["fCall","fWho","fBusy","fHelp","fLang","fLen","fAiName","fRole","fMemory"].forEach(function(id){
+["fCall","fWho","fTimezone","fBusy","fHelp","fLang","fLen","fAiName","fRole","fMemory"].forEach(function(id){
 var el = $(id);
 el.addEventListener("input", build);
 el.addEventListener("change", build);
