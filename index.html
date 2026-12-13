@@ -99,29 +99,47 @@ line-height:1.45; margin:0; letter-spacing:.02em}
 .lead{color:var(--ink2); margin:0 0 30px; max-width:42em}
 .lead b{color:var(--ink)}
 
-/* character index */
-.cast{display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--gold-line);
-border-bottom:1px solid var(--gold-line); margin:38px 0 8px}
-.cast a{display:grid; gap:2px; padding:20px 16px 18px; text-decoration:none; color:var(--ink);
-border-left:1px solid var(--line); transition:background .25s ease}
-.cast a:first-child{border-left:0}
-.cast a:hover{background:rgba(201,162,39,.07)}
-.cast .cname{font-family:var(--serif); font-weight:900; font-size:1.3rem; line-height:1.4}
-.cast .cfile{font-family:var(--latin); font-size:.72rem; letter-spacing:.16em; color:var(--ink3)}
-.cast .crole{font-size:.86rem; color:var(--ink2)}
-.cast a[data-cast="gon"] .cname{color:var(--gon)}
-.cast a[data-cast="leorio"] .cname{color:var(--leorio)}
-.cast a[data-cast="killua"] .cname{color:var(--killua)}
-.cast a[data-cast="chrollo"] .cname{color:var(--chrollo)}
-.cast a[data-cast="kurapika"] .cname{color:var(--kurapika)}
-.cast a.is-done .cfile{color:var(--gold-bright)}
-.cast a.is-done .cfile::after{content:" ✓"}
-@media (max-width:760px){
-.cast{grid-template-columns:repeat(2,1fr)}
-.cast a{border-left:0; border-top:1px solid var(--line); padding:16px 14px 14px}
-.cast a:nth-child(-n+2){border-top:0}
-.cast a:last-child{grid-column:span 2}
+/* character manga cards */
+.cast{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin:38px 0 8px}
+.manga-card{--char:var(--gold); position:relative; display:flex; flex-direction:column;
+text-decoration:none; color:var(--ink); background:linear-gradient(170deg, var(--panel2), var(--panel) 62%);
+border:2px solid var(--line); box-shadow:5px 5px 0 rgba(0,0,0,.42);
+transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease}
+.manga-card:hover,.manga-card:focus-visible{transform:translate(-2px,-3px);
+border-color:var(--char); box-shadow:8px 9px 0 rgba(0,0,0,.45); outline:none}
+.manga-card[data-cast="gon"]{--char:var(--gon)}
+.manga-card[data-cast="leorio"]{--char:var(--leorio)}
+.manga-card[data-cast="killua"]{--char:var(--killua)}
+.manga-card[data-cast="chrollo"]{--char:var(--chrollo)}
+.manga-card[data-cast="kurapika"]{--char:var(--kurapika)}
+.card-art{position:relative; overflow:hidden; border-bottom:2px solid var(--line); padding-bottom:34px}
+.card-art svg{display:block; width:100%; height:152px}
+.panel-no{position:absolute; top:0; left:0; z-index:2; font-family:var(--latin); font-weight:700;
+font-size:.86rem; letter-spacing:.14em; color:#171106; background:var(--char); padding:3px 10px 2px}
+.card-bubble{position:absolute; left:10px; right:10px; bottom:10px; z-index:2; text-align:center;
+font-family:var(--serif); font-weight:900; font-size:1.02rem; line-height:1.45; color:#171106;
+background:var(--ink); border:2px solid #171106; border-radius:999px; padding:6px 10px}
+.card-bubble::after{content:""; position:absolute; left:50%; bottom:-9px; width:13px; height:13px;
+background:var(--ink); border-right:2px solid #171106; border-bottom:2px solid #171106;
+transform:translateX(-50%) rotate(45deg)}
+.card-body{display:grid; gap:1px; padding:14px 16px 16px; text-align:center; align-content:start; flex:1}
+.cast .cname{font-family:var(--serif); font-weight:900; font-size:1.42rem; line-height:1.4; color:var(--char)}
+.cast .cfile{font-family:var(--latin); font-size:.7rem; letter-spacing:.16em; color:var(--ink3)}
+.cast .crole{font-size:.88rem; color:var(--ink2); line-height:1.6}
+.cstatus{margin-top:9px; font-size:.82rem; font-weight:700; letter-spacing:.06em; color:var(--ink3)}
+.manga-card.is-done{border-color:var(--gold)}
+.manga-card.is-done .cstatus{color:var(--gold-bright)}
+.manga-card.is-done .cfile{color:var(--gold-bright)}
+@media (max-width:900px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+.cast{grid-template-columns:1fr; gap:12px}
+.manga-card{flex-direction:row; align-items:stretch}
+.card-art{flex:0 0 150px; align-self:center; border-bottom:0; border-right:2px solid var(--line)}
+.card-art svg{height:auto; aspect-ratio:4/3}
+.card-bubble{left:7px; right:7px; bottom:8px; font-size:.86rem; padding:4px 6px}
+.card-body{text-align:left; align-content:center; padding:14px 16px}
 }
+@media (prefers-reduced-motion: reduce){.manga-card:hover{transform:none}}
 
 /* progress */
 .progress-row{display:flex; flex-wrap:wrap; align-items:center; gap:16px 26px; margin:34px 0 6px}
@@ -209,6 +227,60 @@ textarea.template-text{min-height:118px;line-height:1.9}
 .overview-status.is-done{color:var(--gold-bright);font-weight:700}
 .overview-reminder{margin:0;color:var(--gold-pale);font-size:.94rem;line-height:1.75}
 @media (prefers-reduced-motion: reduce){.gen-form fieldset.gen-flash{animation:none; outline:1px solid var(--gold); outline-offset:10px}}
+
+/* ---------------- 首屏雙入口：快速版 / 完整版 ---------------- */
+.mode-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:680px}
+@media (max-width:640px){.mode-row{grid-template-columns:1fr}}
+.mode-card{display:grid; gap:4px; text-align:left; cursor:pointer; font:inherit; color:var(--ink);
+text-decoration:none; padding:22px 24px 20px; border-radius:2px; min-height:48px;
+background:rgba(13,21,38,.72); border:1px solid var(--line);
+transition:border-color .25s ease, background .25s ease, transform .25s ease}
+.mode-card:hover,.mode-card:focus-visible{border-color:var(--gold); outline:none; transform:translateY(-2px)}
+.mode-card.quick{border-color:var(--gold); background:linear-gradient(165deg, rgba(201,162,39,.2), rgba(13,21,38,.82) 58%)}
+.mode-time{font-family:var(--latin); font-weight:700; font-size:1.55rem; line-height:1.2; color:var(--gold-bright)}
+.mode-time small{font-family:var(--serif); font-size:.95rem; letter-spacing:.14em; color:var(--gold-pale); margin-left:8px}
+.mode-title{font-family:var(--serif); font-weight:900; font-size:1.45rem; line-height:1.4}
+.mode-desc{color:var(--ink2); font-size:.95rem; line-height:1.75}
+.mode-status{margin-top:8px; font-weight:700; color:var(--gold-bright); font-size:.94rem}
+.mode-card.full .mode-status{color:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.mode-card:hover{transform:none}}
+
+/* ---------------- 快速版：5 題選擇題 ---------------- */
+.quick-panel{border:1px solid var(--gold-line); outline:1px solid var(--line); outline-offset:6px;
+background:linear-gradient(165deg, rgba(201,162,39,.1), var(--panel) 46%); padding:38px 40px 34px; margin-top:8px}
+@media (max-width:760px){.quick-panel{padding:28px 22px 24px; outline-offset:4px}}
+.quick-panel[hidden]{display:none}
+.quick-head{display:flex; flex-wrap:wrap; gap:8px 28px; align-items:baseline; justify-content:space-between;
+padding-bottom:20px; margin-bottom:8px; border-bottom:1px solid var(--line)}
+.quick-head h3{margin:0; font-family:var(--serif); font-weight:900; font-size:1.55rem; line-height:1.45}
+.quick-head h3:focus{outline:none}
+.quick-progress{font-weight:700; color:var(--gold-bright)}
+.quick-grid{display:grid; gap:6px 44px}
+@media (min-width:900px){.quick-grid{grid-template-columns:1fr 1fr}.q-block:last-child{grid-column:span 2}}
+.q-block{padding:22px 0 20px; border-bottom:1px dashed var(--line); display:grid; gap:12px; align-content:start}
+.q-title{margin:0; font-family:var(--serif); font-weight:900; font-size:1.18rem; line-height:1.55;
+display:flex; align-items:baseline; gap:14px}
+.q-title .qn{flex:none; width:30px; height:30px; border-radius:50%; border:2.5px solid #46536f;
+display:inline-grid; place-content:center; font-family:var(--latin); font-size:.92rem; color:var(--ink3);
+transform:translateY(6px); transition:border-color .3s ease, box-shadow .3s ease, color .3s ease}
+.q-block.answered .q-title .qn{border-color:var(--gold-bright); color:var(--gold-bright);
+box-shadow:0 0 12px rgba(232,199,102,.5)}
+.q-hint{margin:-4px 0 0 44px; color:var(--ink3); font-size:.9rem; line-height:1.7}
+.q-opts{margin-left:44px}
+@media (max-width:640px){.q-hint,.q-opts{margin-left:0}}
+.custom-row{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch}
+.custom-row input{flex:1 1 180px; min-width:0}
+.custom-row .apply-btn{flex:none}
+.quick-result{margin-top:30px; border-top:1px solid var(--gold-line); padding-top:26px; display:grid; gap:14px}
+.quick-result[hidden]{display:none}
+.quick-result h4{margin:0; font-family:var(--serif); font-weight:900; font-size:1.35rem; line-height:1.5}
+.quick-result .sync-note{margin:0; color:var(--ink2); line-height:1.85}
+.quick-result .sync-note b{color:var(--gold-bright)}
+#quickOut{width:100%; min-height:300px; font-size:.93rem; line-height:1.85;
+background:rgba(7,11,22,.65); border:1px solid var(--line); padding:20px 22px;
+white-space:pre-wrap; word-break:break-word; color:var(--ink); margin:0; font-family:var(--sans)}
+.quick-next{display:flex; flex-wrap:wrap; gap:12px}
+.step-plain{margin:2px 0 0; font-family:var(--serif); font-weight:700; font-size:1.08rem; color:var(--gold-pale)}
 </style>
 </head>
 <body>
@@ -415,17 +487,27 @@ html{scroll-behavior:auto}
 <div class="wrap hero-inner">
 <p class="hero-eyebrow">新手任務地圖</p>
 <h1>第一次用 Muse<br>就「<span class="safe">安全上手</span>」</h1>
-<p class="sub">不用懂程式，也不用先學一堆設定。</p>
-<p class="friend">把這頁當成你的<b>獵人試驗</b>：五份設定檔，五位角色。先把「你是誰、它該怎麼幫你、什麼事不能自己來」講清楚，你的個人 AI 助理就會像個可靠夥伴一樣上工。每一關都有一段團長的範例文案，你把它<b>改成你自己的</b>，五關改完，最後就彙整成一份可以直接貼給 Muse 的專屬設定提示詞。</p>
-<div class="cta-row">
-<a class="btn btn-gold" href="#quest">開始闖關</a>
-<a class="btn btn-ghost" href="#generator">直接做我的設定提示詞</a>
+<p class="sub">不用懂程式，改字就好。</p>
+<p class="friend">把這頁當成你的<b>獵人試驗</b>：五份設定檔，五位角色。先把「你是誰、它該怎麼幫你、什麼事不能自己來」講清楚，你的個人 AI 助理就會像個可靠夥伴一樣上工。趕時間就先走快速版，選完 5 題就有提示詞；想一次設好，就走完整版五關。兩條路最後彙整的是同一份專屬設定提示詞，快速版的答案也會寫回五關，之後回來補完整版接得上。</p>
+<div class="mode-row">
+<button class="mode-card quick js-quick-start" type="button" aria-controls="quickPanel">
+<span class="mode-time">3<small>分鐘</small></span>
+<span class="mode-title">快速版，先上工</span>
+<span class="mode-desc">只問 5 題選擇題：稱呼、語氣、助理名字、最重要的規矩、要連的工具。選完直接生成提示詞，複製貼上就能用。</span>
+<span class="mode-status" id="quickStatus">開始快速版 →</span>
+</button>
+<a class="mode-card full" href="#quest">
+<span class="mode-time">10–15<small>分鐘</small></span>
+<span class="mode-title">完整版，五關闖完</span>
+<span class="mode-desc">跟著五位獵人一關一關改文案，記憶、安全線都一次寫清楚。資安檢查可以先跳過，設定完再回來勾。</span>
+<span class="mode-status" id="fullStatus">開始完整闖關 →</span>
+</a>
 </div>
 <p class="hero-save">進度與文案會自動存在這台裝置的瀏覽器裡，重新整理、關掉再打開同一台裝置，都能接著填，不用從頭來。換一台裝置不會同步，所以完成後記得複製提示詞帶走。</p>
 <p class="hero-invite">還沒有 Muse？<a href="#invite">先用邀請連結加入，48 小時內到設定兌換邀請碼 7UTC4F</a>，再回來填設定，順序才不會錯。</p>
 <div class="hero-meta">
 <span><b>05</b>份設定檔，五位獵人</span>
-<span><b>10–15</b>分鐘，也可以先跳到生成器</span>
+<span><b>03</b>分鐘快速版，5 題就好</span>
 <span><b>01</b>份專屬提示詞帶回家</span>
 </div>
 </div>
@@ -433,18 +515,221 @@ html{scroll-behavior:auto}
 
 <main class="wrap">
 
+<!-- ===================== QUICK START ===================== -->
+<section id="quick" aria-label="快速版">
+<div class="sec-head"><span class="no">QUICK START</span>
+<h2>快速版：5 題，3 分鐘，先讓夥伴上工</h2></div>
+<p class="lead">不用先讀完整頁，也不用懂程式，改字就好 — 這裡連字都不用改，<b>點選項就好</b>，不合用再自己填。5 題選完，下面直接生成易讀格式的提示詞，可以複製或下載。你的答案會<b>同步寫回下面五關的文案</b>：稱呼進第 1 關、語氣進第 2 關、助理名字進第 3 關、規矩進第 5 關、工具進總覽區「陸」。之後想補完整版，從五關接著改就好，不用重填。<b>資安檢查可以先跳過</b>，設定完、貼好提示詞，再回來逐項勾。</p>
+
+<div class="quick-panel" id="quickPanel" hidden>
+<div class="quick-head">
+<h3 id="quickTitle" tabindex="-1">回答 5 題，提示詞就生成</h3>
+<span class="quick-progress" id="quickProgress" role="status" aria-live="polite">已答 0 / 5</span>
+</div>
+<div class="quick-grid">
+
+<div class="q-block" data-q-block="name">
+<p class="q-title"><span class="qn">1</span>它要怎麼稱呼你？</p>
+<p class="q-hint">選一個接近的，或自己填你平常被叫的名字。</p>
+<div class="q-opts seg" role="group" aria-label="稱呼選項">
+<button type="button" class="chip" data-q="name" data-value="小安" aria-pressed="false">小安</button>
+<button type="button" class="chip" data-q="name" data-value="阿哲" aria-pressed="false">阿哲</button>
+<button type="button" class="chip" data-q="name" data-value="小美" aria-pressed="false">小美</button>
+<button type="button" class="chip" data-q="name" data-value="老闆" aria-pressed="false">老闆</button>
+<button type="button" class="chip" data-q="name" data-value="老師" aria-pressed="false">老師</button>
+</div>
+<div class="q-opts custom-row">
+<input type="text" data-custom-input="name" placeholder="自己填，例如：凱哥" aria-label="自填稱呼">
+<button type="button" class="apply-btn" data-custom-btn="name">用這個稱呼</button>
+</div>
+</div>
+
+<div class="q-block" data-q-block="tone">
+<p class="q-title"><span class="qn">2</span>它要用什麼語氣跟你說話？</p>
+<p class="q-hint">選你聽了最舒服的節奏，之後隨時能在第 2 關改。</p>
+<div class="q-opts seg" role="group" aria-label="語氣選項">
+<button type="button" class="chip" data-q="tone" data-value="語氣像可靠夥伴，自然、直接、有行動力" aria-pressed="false">可靠夥伴，直接講重點</button>
+<button type="button" class="chip" data-q="tone" data-value="語氣像朋友一樣輕鬆聊天" aria-pressed="false">像朋友，輕鬆聊天</button>
+<button type="button" class="chip" data-q="tone" data-value="語氣專業簡潔，只講重點" aria-pressed="false">專業簡潔，只講重點</button>
+<button type="button" class="chip" data-q="tone" data-value="語氣像老師一樣，一步一步耐心說明" aria-pressed="false">耐心教學，一步一步</button>
+</div>
+<div class="q-opts custom-row">
+<input type="text" data-custom-input="tone" placeholder="自己填，例如：像店裡的老夥計，熱情直接" aria-label="自填語氣">
+<button type="button" class="apply-btn" data-custom-btn="tone">用這個語氣</button>
+</div>
+</div>
+
+<div class="q-block" data-q-block="asst">
+<p class="q-title"><span class="qn">3</span>幫你的助理取個名字</p>
+<p class="q-hint">有名字，它回話會更像一個夥伴，而不是一台機器。</p>
+<div class="q-opts seg" role="group" aria-label="助理名字選項">
+<button type="button" class="chip" data-q="asst" data-value="小光" aria-pressed="false">小光</button>
+<button type="button" class="chip" data-q="asst" data-value="阿福" aria-pressed="false">阿福</button>
+<button type="button" class="chip" data-q="asst" data-value="阿諾" aria-pressed="false">阿諾</button>
+<button type="button" class="chip" data-q="asst" data-value="小幫手" aria-pressed="false">小幫手</button>
+</div>
+<div class="q-opts custom-row">
+<input type="text" data-custom-input="asst" placeholder="自己填，例如：阿鏈" aria-label="自填助理名字">
+<button type="button" class="apply-btn" data-custom-btn="asst">用這個名字</button>
+</div>
+</div>
+
+<div class="q-block" data-q-block="rule">
+<p class="q-title"><span class="qn">4</span>最重要的規矩：什麼事要先問你？</p>
+<p class="q-hint">這是安全線。第一次用，建議選第一個，之後在第 5 關慢慢調整。</p>
+<div class="q-opts seg" role="group" aria-label="最重要的規矩選項">
+<button type="button" class="chip" data-q="rule" data-value="all" aria-pressed="false">寄信、花錢、刪除、改行程都先問我（推薦）</button>
+<button type="button" class="chip" data-q="rule" data-value="money" aria-pressed="false">花錢、訂東西前先問我</button>
+<button type="button" class="chip" data-q="rule" data-value="mail" aria-pressed="false">寄信、傳訊息前先問我</button>
+<button type="button" class="chip" data-q="rule" data-value="delete" aria-pressed="false">刪除檔案、資料前先問我</button>
+<button type="button" class="chip" data-q="rule" data-value="each" aria-pressed="false">每件事動手前都先問我</button>
+</div>
+<div class="q-opts custom-row">
+<input type="text" data-custom-input="rule" placeholder="自己填，例如：對外發布貼文前先問我" aria-label="自填最重要的規矩">
+<button type="button" class="apply-btn" data-custom-btn="rule">用這條規矩</button>
+</div>
+</div>
+
+<div class="q-block" data-q-block="tools">
+<p class="q-title"><span class="qn">5</span>要連哪些工具？</p>
+<p class="q-hint">可複選，只選真的會用到的。貼上提示詞不會自動連接，之後再一個一個授權，先給讀取就好。還沒想好，就選「先不連」。</p>
+<div class="q-opts chips" role="group" aria-label="要連的工具選項">
+<button type="button" class="chip" data-q-tool="Gmail（信箱）" aria-pressed="false">Gmail</button>
+<button type="button" class="chip" data-q-tool="Google Calendar（行事曆）" aria-pressed="false">Google Calendar</button>
+<button type="button" class="chip" data-q-tool="Google Drive（雲端硬碟）" aria-pressed="false">Google Drive</button>
+<button type="button" class="chip" data-q-tool="Notion（筆記）" aria-pressed="false">Notion</button>
+<button type="button" class="chip" data-q-tool="Facebook / Instagram / Threads（社群）" aria-pressed="false">FB / IG / Threads</button>
+<button type="button" class="chip" data-q-tools-none aria-pressed="false">先不連任何工具</button>
+</div>
+<div class="q-opts custom-row">
+<input type="text" data-custom-input="tool" placeholder="其他工具，例如：Canva" aria-label="自填要連的工具">
+<button type="button" class="apply-btn" data-custom-btn="tool">加入這個工具</button>
+</div>
+</div>
+
+</div>
+
+<div class="quick-result" id="quickResult" hidden>
+<h4>生成好了，這就是你的設定提示詞</h4>
+<p class="sync-note">複製後打開 Muse，開新對話整段貼上送出就好。你的 5 個答案已經<b>同步寫回五關文案</b>，進度也存在這台裝置；之後回來補完整版，從五關接著改，不用重填。<b>資安檢查可以先跳過</b>，設定完再回來勾。</p>
+<pre id="quickOut" aria-label="快速版生成的設定提示詞" tabindex="0"></pre>
+<div class="out-actions">
+<button class="btn btn-gold" type="button" id="quickCopyBtn">複製提示詞</button>
+<button class="btn btn-line" type="button" id="quickDlBtn">下載成文字檔</button>
+</div>
+<p class="copy-note" id="quickNote" role="status" aria-live="polite"></p>
+<div class="quick-next">
+<a class="btn btn-ghost" href="#step-1">接著補完整版，從第 1 關開始</a>
+<a class="btn btn-ghost" href="#security-check">設定完回來做資安檢查</a>
+</div>
+</div>
+</div>
+</section>
+
 <!-- ===================== QUEST ===================== -->
 <section id="quest" aria-label="闖關進度">
 <div class="sec-head"><span class="no">CHAPTER 01</span>
 <h2>五份檔案，五位獵人</h2></div>
-<p class="lead">Muse 的個人設定不是寫在一個神秘檔案裡，而是分成 <b>5 份小檔案</b>，各管一件事。好處是：哪裡不順，改那一份就好，不用整份重寫。為了好記，我們借《獵人》的五位角色來當比喻 — <b>每份檔案，都像一位獵人的性格</b>。點名字可以直接跳到那一關。每一關尾巴都有一段團長的範例文案，把它改成你自己的，才算完成這一關；改好的文案會一環一環彙整進最後的提示詞。</p>
+<p class="lead">Muse 的個人設定不是寫在一個神秘檔案裡，而是分成 <b>5 份小檔案</b>，各管一件事。好處是：哪裡不順，改那一份就好，不用整份重寫。為了好記，我們借《獵人》的五位角色來當比喻 — <b>每份檔案，都像一位獵人的性格</b>。點下面的圖文卡可以直接跳到那一關。每一關尾巴都有一段團長的範例文案，把它改成你自己的，才算完成這一關；改好的文案會一環一環彙整進最後的提示詞。趕時間的話，先走上面的<button class="reset-btn js-quick-start" type="button" style="color:var(--gold-bright);font-size:1em">3 分鐘快速版</button>，答案會寫回這五關，之後再回來補。</p>
 
-<nav class="cast" aria-label="五位獵人對照">
-<a href="#step-1" data-cast="gon"><span class="cname">小傑</span><span class="cfile">USER.MD</span><span class="crole">出發的地圖</span></a>
-<a href="#step-2" data-cast="leorio"><span class="cname">雷歐力</span><span class="cfile">SOUL.MD</span><span class="crole">一聽就知道的語氣</span></a>
-<a href="#step-3" data-cast="killua"><span class="cname">奇犽</span><span class="cfile">IDENTITY.MD</span><span class="crole">自己決定要成為誰</span></a>
-<a href="#step-4" data-cast="chrollo"><span class="cname">庫洛洛</span><span class="cfile">MEMORY.MD</span><span class="crole">那本書</span></a>
-<a href="#step-5" data-cast="kurapika"><span class="cname">酷拉皮卡</span><span class="cfile">AGENTS.MD</span><span class="crole">鎖鏈與誓約</span></a>
+<nav class="cast" aria-label="五關漫畫圖文卡，點卡跳到對應任務">
+<a class="manga-card" href="#step-1" data-cast="gon" aria-label="第 1 關 小傑：告訴 AI 你是誰，跳到任務">
+<span class="card-art"><span class="panel-no">01</span>
+<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="200" height="150" fill="#1e3a24"/>
+<g fill="#93c572" opacity=".28"><circle cx="18" cy="18" r="3"/><circle cx="38" cy="18" r="3"/><circle cx="58" cy="18" r="3"/><circle cx="18" cy="38" r="3"/><circle cx="38" cy="38" r="3"/><circle cx="162" cy="18" r="3"/><circle cx="182" cy="18" r="3"/><circle cx="182" cy="38" r="3"/></g>
+<circle cx="168" cy="34" r="17" fill="#e8c766"/>
+<path d="M14 132 L186 118 L186 150 L14 150 Z" fill="#142a19"/>
+<path d="M52 150 L62 108 L138 108 L148 150 Z" fill="#2e6b34"/>
+<path d="M88 108 L100 126 L112 108 L104 150 L96 150 Z" fill="#ede8da"/>
+<circle cx="100" cy="82" r="27" fill="#f2c79b"/>
+<path d="M72 78 L64 34 L84 58 L88 22 L102 52 L116 20 L120 56 L138 36 L128 78 L116 62 L100 70 L84 62 Z" fill="#17351c"/>
+<circle cx="90" cy="84" r="3.2" fill="#171106"/><circle cx="110" cy="84" r="3.2" fill="#171106"/>
+<path d="M92 96 Q100 102 108 96" fill="none" stroke="#171106" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M138 112 L178 44" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+<path d="M178 44 L178 82" stroke="#ede8da" stroke-width="1.6"/>
+<circle cx="178" cy="88" r="5" fill="#e0455a"/>
+</svg>
+<span class="card-bubble">告訴 AI 你是誰</span></span>
+<span class="card-body"><span class="cname">小傑</span><span class="cfile">USER.MD</span><span class="crole">出發的地圖</span><span class="cstatus" data-cast-status>點卡開始這一關</span></span>
+</a>
+<a class="manga-card" href="#step-2" data-cast="leorio" aria-label="第 2 關 雷歐力：決定它怎麼說話，跳到任務">
+<span class="card-art"><span class="panel-no">02</span>
+<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="200" height="150" fill="#3a2a16"/>
+<g stroke="#e0a458" stroke-width="2" opacity=".35"><path d="M8 22 L52 22"/><path d="M8 36 L40 36"/><path d="M148 22 L192 22"/><path d="M160 36 L192 36"/></g>
+<path d="M48 150 L60 106 L140 106 L152 150 Z" fill="#22304f"/>
+<path d="M86 106 L100 128 L114 106 L108 150 L92 150 Z" fill="#ede8da"/>
+<path d="M100 118 L95 132 L100 150 L105 132 Z" fill="#8e1f30"/>
+<circle cx="100" cy="80" r="27" fill="#eebd93"/>
+<path d="M73 76 Q76 48 100 47 Q124 48 127 76 L118 62 Q100 54 82 62 Z" fill="#2b1c10"/>
+<g fill="none" stroke="#171106" stroke-width="3"><circle cx="89" cy="82" r="10"/><circle cx="111" cy="82" r="10"/><path d="M99 82 L101 82"/></g>
+<circle cx="89" cy="82" r="2.6" fill="#171106"/><circle cx="111" cy="82" r="2.6" fill="#171106"/>
+<path d="M91 97 Q100 103 109 97" fill="none" stroke="#171106" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="146" y="112" width="42" height="30" fill="#5b3a1a" stroke="#c9a227" stroke-width="2"/>
+<path d="M158 112 Q167 100 176 112" fill="none" stroke="#c9a227" stroke-width="3"/>
+<path d="M167 119 L167 135 M159 127 L175 127" stroke="#e8c766" stroke-width="4"/>
+</svg>
+<span class="card-bubble">決定它怎麼說話</span></span>
+<span class="card-body"><span class="cname">雷歐力</span><span class="cfile">SOUL.MD</span><span class="crole">一聽就知道的語氣</span><span class="cstatus" data-cast-status>點卡開始這一關</span></span>
+</a>
+<a class="manga-card" href="#step-3" data-cast="killua" aria-label="第 3 關 奇犽：幫它取名字，跳到任務">
+<span class="card-art"><span class="panel-no">03</span>
+<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="200" height="150" fill="#16303e"/>
+<g fill="#9fd8e8" opacity=".3"><circle cx="20" cy="20" r="3"/><circle cx="40" cy="20" r="3"/><circle cx="20" cy="40" r="3"/><circle cx="180" cy="118" r="3"/><circle cx="160" cy="118" r="3"/></g>
+<path d="M158 12 L132 58 L150 58 L126 104 L172 48 L152 48 L176 12 Z" fill="#e8c766"/>
+<path d="M54 150 L64 108 L136 108 L146 150 Z" fill="#2b4a73"/>
+<path d="M88 108 L100 124 L112 108 L106 150 L94 150 Z" fill="#9fd8e8"/>
+<circle cx="100" cy="82" r="27" fill="#f6d7bd"/>
+<path d="M70 80 L58 44 L80 60 L84 28 L98 54 L110 26 L116 58 L136 40 L130 80 L118 64 L100 71 L82 64 Z" fill="#dfe9f2"/>
+<circle cx="90" cy="84" r="3.2" fill="#1d4e6b"/><circle cx="110" cy="84" r="3.2" fill="#1d4e6b"/>
+<path d="M93 96 Q100 100 107 95" fill="none" stroke="#171106" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M52 108 Q34 124 30 140" fill="none" stroke="#ede8da" stroke-width="1.8"/>
+<circle cx="30" cy="142" r="7" fill="#9fd8e8" stroke="#171106" stroke-width="2"/>
+</svg>
+<span class="card-bubble">幫它取名字</span></span>
+<span class="card-body"><span class="cname">奇犽</span><span class="cfile">IDENTITY.MD</span><span class="crole">自己決定要成為誰</span><span class="cstatus" data-cast-status>點卡開始這一關</span></span>
+</a>
+<a class="manga-card" href="#step-4" data-cast="chrollo" aria-label="第 4 關 庫洛洛：它會記住什麼，跳到任務">
+<span class="card-art"><span class="panel-no">04</span>
+<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="200" height="150" fill="#2a2140"/>
+<path d="M172 18 A20 20 0 1 0 172 58 A16 16 0 1 1 172 18 Z" fill="#e8c766"/>
+<g fill="#b39ddb" opacity=".55"><circle cx="24" cy="24" r="2.4"/><circle cx="46" cy="14" r="2"/><circle cx="18" cy="52" r="2"/><circle cx="150" cy="78" r="2.2"/></g>
+<path d="M50 150 L62 104 L138 104 L150 150 Z" fill="#171106"/>
+<path d="M88 104 L100 122 L112 104 L104 150 L96 150 Z" fill="#b39ddb"/>
+<circle cx="100" cy="78" r="27" fill="#f0cda8"/>
+<path d="M72 80 Q68 44 100 43 Q132 44 128 80 L120 60 Q104 50 88 58 Q76 64 72 80 Z" fill="#100c18"/>
+<circle cx="90" cy="80" r="3" fill="#171106"/><circle cx="110" cy="80" r="3" fill="#171106"/>
+<path d="M93 93 Q100 97 107 93" fill="none" stroke="#171106" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="128" cy="92" r="4" fill="#9fd8e8"/>
+<path d="M58 150 L58 122 Q79 112 100 122 Q121 112 142 122 L142 150 Q121 140 100 150 Q79 140 58 150 Z" fill="#ede8da" stroke="#c9a227" stroke-width="2"/>
+<path d="M100 122 L100 150" stroke="#c9a227" stroke-width="2"/>
+<g stroke="#75819c" stroke-width="2"><path d="M66 128 Q80 121 92 127"/><path d="M66 137 Q80 130 92 136"/><path d="M108 127 Q120 121 134 128"/><path d="M108 136 Q120 130 134 137"/></g>
+</svg>
+<span class="card-bubble">它會記住什麼</span></span>
+<span class="card-body"><span class="cname">庫洛洛</span><span class="cfile">MEMORY.MD</span><span class="crole">那本書</span><span class="cstatus" data-cast-status>點卡開始這一關</span></span>
+</a>
+<a class="manga-card" href="#step-5" data-cast="kurapika" aria-label="第 5 關 酷拉皮卡：鎖鏈規矩，先問再做，跳到任務">
+<span class="card-art"><span class="panel-no">05</span>
+<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect width="200" height="150" fill="#33161f"/>
+<g fill="none" stroke="#c9a227" stroke-width="3"><ellipse cx="172" cy="26" rx="10" ry="15"/><ellipse cx="172" cy="54" rx="10" ry="15" transform="rotate(90 172 54)"/><ellipse cx="172" cy="82" rx="10" ry="15"/></g>
+<path d="M172 96 L172 108" stroke="#c9a227" stroke-width="3"/>
+<path d="M172 108 L182 124 L172 144 L162 124 Z" fill="#e0455a"/>
+<path d="M46 150 L58 106 L134 106 L144 150 Z" fill="#274b7a"/>
+<path d="M58 118 L134 118" stroke="#c9a227" stroke-width="5"/>
+<path d="M84 106 L96 124 L108 106 L102 150 L90 150 Z" fill="#ede8da"/>
+<circle cx="96" cy="80" r="27" fill="#f4d2ae"/>
+<path d="M68 96 L66 52 Q70 34 96 33 Q122 34 126 52 L124 96 L114 66 Q96 56 78 66 Z" fill="#e8c766"/>
+<circle cx="86" cy="82" r="3.4" fill="#e0455a"/><circle cx="106" cy="82" r="3.4" fill="#e0455a"/>
+<path d="M89 95 Q96 99 103 95" fill="none" stroke="#171106" stroke-width="2.6" stroke-linecap="round"/>
+<g fill="none" stroke="#e8c766" stroke-width="2.6"><ellipse cx="30" cy="30" rx="8" ry="12"/><ellipse cx="30" cy="54" rx="8" ry="12" transform="rotate(90 30 54)"/><ellipse cx="30" cy="78" rx="8" ry="12"/></g>
+</svg>
+<span class="card-bubble">鎖鏈規矩，先問再做</span></span>
+<span class="card-body"><span class="cname">酷拉皮卡</span><span class="cfile">AGENTS.MD</span><span class="crole">鎖鏈與誓約</span><span class="cstatus" data-cast-status>點卡開始這一關</span></span>
+</a>
 </nav>
 
 <div class="progress-row" role="status" aria-live="polite">
@@ -460,6 +745,7 @@ html{scroll-behavior:auto}
 <div class="rail"><span class="bignum">01</span><span class="railfile">USER.MD</span></div>
 <div>
 <div class="who"><span class="name">小傑</span><span class="epithet">— 出發的地圖</span></div>
+<p class="step-plain">白話一句：告訴 AI 你是誰。</p>
 <div class="traits"><span>目標明確</span><span>好奇心旺盛</span><span>直來直往</span><span>說到做到</span></div>
 <div class="scenario"><div><h5>生活比喻</h5><p>像新夥伴第一天報到，先自我介紹：叫什麼名字、做什麼工作、平常忙什麼。介紹完，它才知道該怎麼幫你。</p></div><div><h5>不設定會怎樣</h5><p>它不知道該叫你什麼、你做什麼，每次回答都像在對陌生人說話；連時區都可能猜錯，提醒你開會的時間差了好幾個小時。</p></div></div>
 <div class="sketch">
@@ -497,6 +783,7 @@ html{scroll-behavior:auto}
 <div class="rail"><span class="bignum">02</span><span class="railfile">SOUL.MD</span></div>
 <div>
 <div class="who"><span class="name">雷歐力</span><span class="epithet">— 一聽就知道的語氣</span></div>
+<p class="step-plain">白話一句：決定它怎麼說話。</p>
 <div class="traits"><span>嘴硬心軟</span><span>重情義</span><span>講人話</span><span>關鍵時刻最可靠</span></div>
 <div class="scenario"><div><h5>生活比喻</h5><p>像跟朋友先講好聊天節奏：講話直接一點、不要長篇大論。節奏對了，相處起來才不累。</p></div><div><h5>不設定會怎樣</h5><p>一下正式得像公文，一下又寫一大篇，你每次都要再補一句「講重點就好」，糾正久了就不想用了。</p></div></div>
 <div class="sketch">
@@ -534,6 +821,7 @@ html{scroll-behavior:auto}
 <div class="rail"><span class="bignum">03</span><span class="railfile">IDENTITY.MD</span></div>
 <div>
 <div class="who"><span class="name">奇犽</span><span class="epithet">— 自己決定要成為誰</span></div>
+<p class="step-plain">白話一句：幫它取名字。</p>
 <div class="traits"><span>冷靜敏銳</span><span>不被安排</span><span>認定了就全心投入</span></div>
 <div class="scenario"><div><h5>生活比喻</h5><p>像幫新隊員取個代號、定好位置：你是秘書、是管家，還是學習夥伴。位置清楚，它才知道自己該站在哪裡。</p></div><div><h5>不設定會怎樣</h5><p>它就只是一個沒有名字的「AI」，不知道自己是秘書還是教練，回答的角色飄來飄去，你也不知道能把什麼事交給它。</p></div></div>
 <div class="sketch">
@@ -571,6 +859,7 @@ html{scroll-behavior:auto}
 <div class="rail"><span class="bignum">04</span><span class="railfile">MEMORY.MD</span></div>
 <div>
 <div class="who"><span class="name">庫洛洛</span><span class="epithet">— 那本書</span></div>
+<p class="step-plain">白話一句：它會記住什麼。</p>
 <div class="traits"><span>沉靜</span><span>博學</span><span>把一切收進書裡</span></div>
 <div class="scenario"><div><h5>生活比喻</h5><p>像夥伴隨身帶著一本筆記本，把你的習慣一頁一頁記下來，下次見面不用重新自我介紹。</p></div><div><h5>不設定會怎樣</h5><p>你說過不吃辣、每週三晚上有課，隔天它全忘了：點餐又推薦麻辣鍋，排行程又把事情排在週三晚上。</p></div></div>
 <div class="sketch">
@@ -607,6 +896,7 @@ html{scroll-behavior:auto}
 <div class="rail"><span class="bignum">05</span><span class="railfile">AGENTS.MD</span></div>
 <div>
 <div class="who"><span class="name">酷拉皮卡</span><span class="epithet">— 鎖鏈與誓約</span></div>
+<p class="step-plain">白話一句：鎖鏈規矩，先問再做。</p>
 <div class="traits"><span>冷靜縝密</span><span>誓約與制約</span><span>力量來自自己訂的規矩</span></div>
 <div class="scenario"><div><h5>生活比喻</h5><p>像酷拉皮卡的鎖鏈誓約：先講好哪些事它可以直接做、哪些事一定要先經過你，規矩越清楚，它越敢放手幫忙。</p></div><div><h5>不設定會怎樣</h5><p>它可能自作主張寄出你還沒確認的信、訂了你沒點頭的東西，或刪掉重要檔案，你都是事後才發現。</p></div></div>
 <div class="sketch">
@@ -690,13 +980,13 @@ html{scroll-behavior:auto}
 <section id="security-check" aria-label="資安檢查">
 <div class="sec-head"><span class="no">CHAPTER 03</span>
 <h2>資安檢查：鎖鏈有兩層，行為與平台都要顧</h2></div>
-<p class="lead">先講實話：前面五關的設定，擋得住的是「<b>AI 自作主張</b>」；平台本身的資料與權限設定，提示詞改不了，要你自己到設定裡動手。<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分一層一層顧好 — 就像酷拉皮卡的鎖鏈管行為，門上的鎖還要自己轉。兩層逐項檢查，勾起來就會跟闖關進度一起存在這台裝置，下次打開接著檢查。</p>
+<p class="lead">先講實話：前面五關的設定，擋得住的是「<b>AI 自作主張</b>」；平台本身的資料與權限設定，提示詞改不了，要你自己到設定裡動手。<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分一層一層顧好 — 就像酷拉皮卡的鎖鏈管行為，門上的鎖還要自己轉。兩層逐項檢查，勾起來就會跟闖關進度一起存在這台裝置，下次打開接著檢查。<b>這一章可以先跳過</b>：先把設定做完、提示詞貼好，再回來逐項勾也可以，不影響前面的設定。</p>
 
 <div class="check-panel">
 <div class="check-progress" role="status" aria-live="polite">
 <div class="check-rings" id="secRings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="txt"><b id="secProgressText">資安檢查：還沒開始，從第一層第一項來吧</b><br>
-勾選會自動保存到這台裝置，重新整理不會消失；換一台裝置不會同步。</div>
+勾選會自動保存到這台裝置，重新整理不會消失；換一台裝置不會同步。可以先跳過，設定完再回來勾。</div>
 <div class="check-num"><span id="secProgressNum">0</span><small> / 9</small></div>
 </div>
 
@@ -1138,6 +1428,14 @@ null,
 var SHARE_URL = "https://deansolar999.github.io/muse-safe-start/";
 var SHARE_TEXT = "第一次用 Muse\n就安全上手\n五份設定檔\n五位獵人帶路\n鎖鏈一環一環亮起\n誓約先訂好\n夥伴再上工\n邀請碼 7UTC4F\n加入後 48 小時內記得兌換";
 var STORAGE_KEY = "muse-safe-start-v1";
+var quickState = {name:"", tone:"", asst:"", rule:"", ruleLines:[], tools:[], toolsNone:false, toolsAnswered:false, customTool:""};
+var RULE_LINES = {
+all:["寄信或傳訊息給別人之前，一定要先問我","花錢、訂東西或付款之前，一定要先問我","刪除檔案或資料之前，一定要先問我","新增、修改或取消行程之前，一定要先問我"],
+money:["花錢、訂東西或付款之前，一定要先問我"],
+mail:["寄信或傳訊息給別人之前，一定要先問我"],
+delete:["刪除檔案或資料之前，一定要先問我"],
+each:["每件事動手前都先問過我，我確認了才做"]
+};
 var suppressSave = false;
 var HEADINGS = ["USER.md｜我是誰","SOUL.md｜說話方式","IDENTITY.md｜你的身分","MEMORY.md｜長期記住的事","AGENTS.md｜做事規則與安全線"];
 var genLabels = ["壹 你是誰","貳 說話方式","參 給助理一個身分","肆 要它長期記住的事","伍 做事方式"];
@@ -1180,13 +1478,20 @@ var done = steps.filter(function(st){ return st.classList.contains("done");}).le
 steps.forEach(function(st, i){
 var on = st.classList.contains("done");
 if(ringDots[i]) ringDots[i].classList.toggle("on", on);
-if(castLinks[i]) castLinks[i].classList.toggle("is-done", on);
+if(castLinks[i]){
+castLinks[i].classList.toggle("is-done", on);
+var cs = castLinks[i].querySelector("[data-cast-status]");
+if(cs) cs.textContent = on ? "這一環已亮起 ✓" : "點卡開始這一關";
+}
 var fb = st.querySelector("[data-feedback]");
 if(fb) fb.textContent = on ? "這一環亮起了 · 你改好的文案已原文進提示詞 · 目前完成 " + done + " / 5" +
 (done === 5 ? "，鎖鏈全亮，到總覽區選工具（陸）就能複製提示詞" : "") : "";
 });
 num.textContent = done;
 ptxt.textContent = msgs[done];
+var fs = document.getElementById("fullStatus");
+if(fs) fs.textContent = done === 0 ? "開始完整闖關 →" :
+done === 5 ? "五環全亮，點此回顧五關 →" : "已改好 " + done + " / 5 環，點此接著闖 →";
 if(window.setChainProgress) window.setChainProgress(done);
 }
 function syncState(){
@@ -1371,6 +1676,7 @@ return out;
 document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(c){
 c.addEventListener("click", function(){
 c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true");
+syncQuickToolsFromOverview();
 build();
 });
 });
@@ -1406,6 +1712,7 @@ $("meterBar").style.width = pct + "%";
 $("meterText").textContent = "已改好 " + modifiedCount + " / 5 環" + (modifiedCount === 5 ? "，五環都完成了" : "");
 syncState();
 updateDialogue();
+updateQuickUI();
 saveState();
 }
 
@@ -1467,7 +1774,8 @@ var tools = pressedValues("toolChips","data-tool");
 localStorage.setItem(STORAGE_KEY, JSON.stringify({
 texts: stepTexts.map(function(ta){ return ta.value;}),
 tools: tools,
-checks: secChecks.filter(function(c){ return c.checked;}).map(function(c){ return c.getAttribute("data-sec-check");})
+checks: secChecks.filter(function(c){ return c.checked;}).map(function(c){ return c.getAttribute("data-sec-check");}),
+quick: quickState
 }));
 if(note){
 var d = new Date();
@@ -1483,6 +1791,12 @@ try{
 var raw = localStorage.getItem(STORAGE_KEY);
 if(!raw) return;
 var data = JSON.parse(raw);
+if(data && data.quick && typeof data.quick === "object"){
+quickState = Object.assign(quickState, data.quick);
+if(!Array.isArray(quickState.tools)) quickState.tools = [];
+if(!Array.isArray(quickState.ruleLines)) quickState.ruleLines = [];
+if(quickState.customTool) ensureToolChip(quickState.customTool);
+}
 if(data && Array.isArray(data.texts)){
 data.texts.forEach(function(t, i){
 if(typeof t === "string" && stepTexts[i]){
@@ -1565,12 +1879,272 @@ document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(
 c.setAttribute("aria-pressed","false");
 });
 secChecks.forEach(function(c){ c.checked = false;});
+quickState = {name:"", tone:"", asst:"", rule:"", ruleLines:[], tools:[], toolsNone:false, toolsAnswered:false, customTool:""};
+document.querySelectorAll("[data-custom-input]").forEach(function(inp){ inp.value = "";});
+document.querySelectorAll("#toolChips [data-custom-tool]").forEach(function(c){ c.remove();});
 updateSecProgress();
 build();
 suppressSave = false;
 var note = $("saveNote");
 if(note) note.textContent = "已清除這台裝置保存的進度，從第 1 關重新開始；之後的修改會再自動保存。";
 window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches? "auto": "smooth"});
+});
+}
+
+/* ---------- 快速版：5 題選擇題，答案同步寫回五關文案與工具 ---------- */
+function ensureToolChip(value){
+var box = document.getElementById("toolChips");
+if(!box) return null;
+var existing = null;
+box.querySelectorAll(".chip").forEach(function(c){
+if(c.getAttribute("data-tool") === value) existing = c;
+});
+if(existing) return existing;
+var chip = document.createElement("button");
+chip.type = "button";
+chip.className = "chip";
+chip.setAttribute("data-tool", value);
+chip.setAttribute("data-custom-tool", "1");
+chip.setAttribute("aria-pressed", "false");
+chip.textContent = value;
+chip.addEventListener("click", function(){
+chip.setAttribute("aria-pressed", chip.getAttribute("aria-pressed") === "true" ? "false" : "true");
+syncQuickToolsFromOverview();
+build();
+});
+box.appendChild(chip);
+return chip;
+}
+function syncQuickToolsFromOverview(){
+var pressed = pressedValues("toolChips", "data-tool");
+quickState.tools = pressed;
+if(pressed.length){ quickState.toolsNone = false; quickState.toolsAnswered = true; }
+}
+function quickAnsweredCount(){
+var n = 0;
+if(quickState.name) n++;
+if(quickState.tone) n++;
+if(quickState.asst) n++;
+if(quickState.rule) n++;
+if(quickState.toolsAnswered) n++;
+return n;
+}
+function updateQuickUI(){
+var answered = quickAnsweredCount();
+document.querySelectorAll("[data-q]").forEach(function(chip){
+chip.setAttribute("aria-pressed",
+quickState[chip.getAttribute("data-q")] === chip.getAttribute("data-value") ? "true" : "false");
+});
+document.querySelectorAll("[data-q-tool]").forEach(function(chip){
+chip.setAttribute("aria-pressed",
+quickState.tools.indexOf(chip.getAttribute("data-q-tool")) !== -1 ? "true" : "false");
+});
+document.querySelectorAll("[data-q-tools-none]").forEach(function(chip){
+chip.setAttribute("aria-pressed", quickState.toolsNone ? "true" : "false");
+});
+var answeredMap = {name:!!quickState.name, tone:!!quickState.tone, asst:!!quickState.asst,
+rule:!!quickState.rule, tools:!!quickState.toolsAnswered};
+document.querySelectorAll("[data-q-block]").forEach(function(block){
+block.classList.toggle("answered", !!answeredMap[block.getAttribute("data-q-block")]);
+});
+var prog = $("quickProgress");
+if(prog) prog.textContent = answered === 5 ? "5 題都答完了，提示詞生成好了" :
+"已答 " + answered + " / 5" + (answered ? "，還剩 " + (5 - answered) + " 題" : "");
+var status = $("quickStatus");
+if(status) status.textContent = answered === 0 ? "開始快速版 →" :
+answered === 5 ? "已完成，點此看生成的提示詞 →" :
+"已答 " + answered + " / 5，點此接著填 →";
+var result = $("quickResult"), out = $("quickOut"), prompt = $("promptOut");
+if(result) result.hidden = answered !== 5;
+if(out && prompt) out.textContent = prompt.textContent;
+}
+function ringIsClean(i){
+var t = ringText(i).trim();
+if(t === "" || t === TEMPLATES[i].trim()) return true;
+if(EXAMPLES[i] && t === EXAMPLES[i].trim()) return true;
+if(i === 0 && IDENTITY_TEMPLATES.some(function(x){ return t === x.trim(); })) return true;
+return false;
+}
+/* 把快速版答案寫回某一環：範本未改時用乾淨的快速版文案，已改過的只換對應那一行，不覆蓋使用者的內容 */
+function applyQuickLine(ring, matchRe, newLine, cleanLines, prepend){
+if(ringIsClean(ring)){ setRingText(ring, cleanLines.join("\n")); return; }
+var lines = ringText(ring).split("\n");
+var idx = -1;
+for(var k = 0; k < lines.length; k++){ if(matchRe.test(lines[k].trim())){ idx = k; break; } }
+if(idx !== -1) lines[idx] = newLine;
+else if(prepend) lines.unshift(newLine);
+else lines.push(newLine);
+setRingText(ring, lines.filter(function(x){ return x.trim() !== ""; }).join("\n"));
+}
+function applyQuickName(name){
+quickState.name = name;
+var text = ringText(0);
+if(text.indexOf("叫我＿＿") !== -1){
+setRingText(0, text.replace("叫我＿＿", "叫我" + name));
+return;
+}
+if(ringIsClean(0)){
+setRingText(0, ["叫我" + name, "時間一律用台北時間 UTC+8"].join("\n"));
+return;
+}
+var lines = text.split("\n"), done = false;
+lines = lines.map(function(line){
+if(!done && /^叫我/.test(line.trim())){
+done = true;
+return line.trim().replace(/^叫我[^，,。]*/, "叫我" + name);
+}
+return line;
+});
+if(!done) lines.unshift("叫我" + name);
+setRingText(0, lines.filter(function(x){ return x.trim() !== ""; }).join("\n"));
+}
+function applyQuickTone(line){
+quickState.tone = line;
+applyQuickLine(1, /^語氣/, line,
+["一律繁體中文，中英文和數字之間加半形空格", line, "回覆先講結論，細節我問再補"], false);
+}
+function applyQuickAsst(name){
+quickState.asst = name;
+var text = ringText(2);
+if(text.indexOf("你的名字叫＿＿") !== -1){
+setRingText(2, text.replace("你的名字叫＿＿", "你的名字叫" + name));
+return;
+}
+applyQuickLine(2, /^你的名字叫/, "你的名字叫" + name,
+["你的名字叫" + name, "你是我的個人 AI 助理，幫我整理事情、提醒重點",
+"能分工的事就交給子代理平行處理，你負責最後檢查"], true);
+}
+function applyQuickRule(key, customLine){
+var newLines = customLine ? [customLine] : (RULE_LINES[key] || []).slice();
+var prevLines = (quickState.ruleLines || []).slice();
+quickState.rule = customLine ? "custom:" + customLine : key;
+quickState.ruleLines = newLines;
+var discuss = "討論和評估的時候只給分析，先不要動手";
+if(ringIsClean(4)){
+var base = key === "each" ? newLines.concat([discuss]) :
+["日常小事直接做，不用反覆問方向", discuss].concat(newLines);
+setRingText(4, base.join("\n"));
+return;
+}
+var lines = ringText(4).split("\n").filter(function(line){
+return line.trim() !== "" && prevLines.indexOf(line.trim()) === -1;
+});
+if(key === "each"){
+var replaced = false;
+lines = lines.map(function(line){
+if(!replaced && line.trim() === "日常小事直接做，不用反覆問方向"){
+replaced = true;
+return newLines[0];
+}
+return line;
+});
+if(replaced){ setRingText(4, lines.join("\n")); return; }
+}
+newLines.forEach(function(line){
+if(lines.map(function(l){ return l.trim(); }).indexOf(line) === -1) lines.push(line);
+});
+setRingText(4, lines.join("\n"));
+}
+function syncOverviewToolsFromQuick(){
+document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(c){
+var v = c.getAttribute("data-tool");
+var on = !quickState.toolsNone &&
+(quickState.tools.indexOf(v) !== -1 ||
+(v === quickState.customTool && c.getAttribute("aria-pressed") === "true"));
+c.setAttribute("aria-pressed", on ? "true" : "false");
+});
+syncQuickToolsFromOverview();
+if(quickState.toolsNone) quickState.tools = [];
+}
+document.querySelectorAll("[data-q]").forEach(function(chip){
+chip.addEventListener("click", function(){
+var q = chip.getAttribute("data-q"), v = chip.getAttribute("data-value");
+if(q === "name") applyQuickName(v);
+else if(q === "tone") applyQuickTone(v);
+else if(q === "asst") applyQuickAsst(v);
+else if(q === "rule") applyQuickRule(v, "");
+});
+});
+document.querySelectorAll("[data-q-tool]").forEach(function(chip){
+chip.addEventListener("click", function(){
+var v = chip.getAttribute("data-q-tool");
+var idx = quickState.tools.indexOf(v);
+if(idx !== -1) quickState.tools.splice(idx, 1); else quickState.tools.push(v);
+quickState.toolsNone = false;
+quickState.toolsAnswered = true;
+syncOverviewToolsFromQuick();
+build();
+});
+});
+document.querySelectorAll("[data-q-tools-none]").forEach(function(chip){
+chip.addEventListener("click", function(){
+quickState.tools = [];
+quickState.toolsNone = true;
+quickState.toolsAnswered = true;
+syncOverviewToolsFromQuick();
+build();
+});
+});
+function applyQuickCustom(kind){
+var input = document.querySelector('[data-custom-input="' + kind + '"]');
+if(!input) return;
+var v = input.value.trim();
+if(!v){ input.focus(); return; }
+if(kind === "name") applyQuickName(v);
+else if(kind === "asst") applyQuickAsst(v);
+else if(kind === "tone"){
+var line = /^語氣/.test(v) ? v : (/^像/.test(v) ? "語氣" + v : "語氣要" + v);
+applyQuickTone(line);
+}
+else if(kind === "rule") applyQuickRule("", v);
+else if(kind === "tool"){
+quickState.customTool = v;
+quickState.toolsNone = false;
+quickState.toolsAnswered = true;
+var chip = ensureToolChip(v);
+if(chip) chip.setAttribute("aria-pressed", "true");
+syncQuickToolsFromOverview();
+build();
+}
+}
+document.querySelectorAll("[data-custom-btn]").forEach(function(btn){
+btn.addEventListener("click", function(){ applyQuickCustom(btn.getAttribute("data-custom-btn")); });
+});
+document.querySelectorAll("[data-custom-input]").forEach(function(input){
+input.addEventListener("keydown", function(e){
+if(e.key === "Enter"){ e.preventDefault(); applyQuickCustom(input.getAttribute("data-custom-input")); }
+});
+});
+document.querySelectorAll(".js-quick-start").forEach(function(btn){
+btn.addEventListener("click", function(){
+var panel = $("quickPanel"), section = $("quick");
+if(panel) panel.hidden = false;
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(section) section.scrollIntoView({behavior: reducedMotion ? "auto" : "smooth", block:"start"});
+var title = $("quickTitle");
+if(title) setTimeout(function(){ title.focus({preventScroll:true}); }, reducedMotion ? 60 : 720);
+});
+});
+var quickCopyBtn = $("quickCopyBtn"), quickDlBtn = $("quickDlBtn");
+if(quickCopyBtn){
+quickCopyBtn.addEventListener("click", function(){
+if(!leftoverGuard($("quickNote"))) return;
+copyText($("promptOut").textContent, $("quickNote"), "複製好了！打開 Muse 開新對話，貼上送出就好。");
+});
+}
+if(quickDlBtn){
+quickDlBtn.addEventListener("click", function(){
+if(!leftoverGuard($("quickNote"))) return;
+var blob = new Blob([$("promptOut").textContent], {type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "我的Muse設定提示詞.txt";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 2000);
+$("quickNote").textContent = "文字檔下載好了，也可以直接把檔案內容貼給 Muse。";
+setTimeout(function(){ $("quickNote").textContent = "";}, 3500);
 });
 }
 
