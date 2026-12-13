@@ -230,6 +230,49 @@ padding:2px 10px; border:1px solid}
 .ask-list .x{color:var(--scarlet); border-color:var(--scarlet-deep)}
 .ask-list .ok{color:var(--gold-bright); border-color:var(--gold-line)}
 
+/* ---------------- 資安檢查清單 ---------------- */
+.check-panel{border:1px solid var(--gold-line); outline:1px solid var(--line); outline-offset:6px;
+background:linear-gradient(165deg, rgba(13,21,38,.92), rgba(24,16,34,.85) 60%); padding:40px 40px 34px; margin-top:8px}
+@media (max-width:760px){.check-panel{padding:28px 22px 24px; outline-offset:4px}}
+.check-progress{display:flex; flex-wrap:wrap; align-items:center; gap:14px 24px;
+padding-bottom:24px; margin-bottom:8px; border-bottom:1px solid var(--line)}
+.check-rings{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.check-rings i{width:16px; height:16px; border-radius:50%; border:2.5px solid #46536f; display:block;
+transition:border-color .35s ease, box-shadow .35s ease}
+.check-rings i.on{border-color:var(--gold-bright); box-shadow:0 0 10px rgba(232,199,102,.55)}
+.check-progress .txt{flex:1 1 240px; color:var(--ink2); line-height:1.75}
+.check-progress .txt b{color:var(--ink)}
+.check-num{font-family:var(--latin); font-size:1.7rem; color:var(--gold-bright); line-height:1}
+.check-num small{color:var(--ink3); font-size:.95rem}
+.check-grid{display:grid; gap:8px 52px}
+@media (min-width:900px){.check-grid{grid-template-columns:1fr 1fr}}
+.check-col h3{margin:22px 0 6px; font-family:var(--serif); font-weight:900; font-size:1.35rem;
+display:flex; align-items:center; gap:12px; line-height:1.5}
+.check-col h3 svg{flex:none; color:var(--gold-bright)}
+.check-col > p{color:var(--ink2); margin:0 0 10px}
+.check-list{display:grid}
+.check-item{display:flex; gap:16px; align-items:flex-start; padding:16px 4px;
+border-top:1px solid var(--line); cursor:pointer; min-height:48px}
+.check-item input[type="checkbox"]{appearance:none; -webkit-appearance:none; flex:none;
+width:24px; height:24px; margin:3px 0 0; border:1.5px solid var(--gold);
+background:rgba(7,11,22,.7); border-radius:2px; cursor:pointer;
+display:grid; place-content:center; transition:background .2s ease, border-color .2s ease}
+.check-item input[type="checkbox"]::before{content:""; width:14px; height:14px;
+background:#1d1503; transform:scale(0); transition:transform .18s ease;
+clip-path:polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%)}
+.check-item input[type="checkbox"]:checked{background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border-color:var(--gold-bright)}
+.check-item input[type="checkbox"]:checked::before{transform:scale(1)}
+.check-item input[type="checkbox"]:focus-visible{outline:2px solid var(--gold-bright); outline-offset:3px}
+.check-item:hover input[type="checkbox"]{border-color:var(--gold-bright)}
+.check-body{display:grid; gap:3px}
+.check-title{font-weight:700; color:var(--ink); line-height:1.65}
+.check-item.is-done .check-title{color:var(--gold-bright)}
+.check-desc{color:var(--ink2); font-size:.94rem; line-height:1.8}
+.check-desc b{color:var(--gold-pale)}
+.check-note{margin:26px 0 0; padding-top:20px; border-top:1px dashed var(--gold-line);
+color:var(--ink2); font-size:.95rem; line-height:1.85}
+.check-note b{color:var(--gold-bright)}
+
 /* ---------------- Generator ---------------- */
 .gen-shell{border:1px solid var(--gold-line); outline:1px solid var(--line); outline-offset:6px;
 background:var(--panel); margin-top:8px}
@@ -643,9 +686,72 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
+<!-- ===================== SECURITY CHECK ===================== -->
+<section id="security-check" aria-label="資安檢查">
+<div class="sec-head"><span class="no">CHAPTER 03</span>
+<h2>資安檢查：鎖鏈有兩層，行為與平台都要顧</h2></div>
+<p class="lead">先講實話：前面五關的設定，擋得住的是「<b>AI 自作主張</b>」；平台本身的資料與權限設定，提示詞改不了，要你自己到設定裡動手。<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分一層一層顧好 — 就像酷拉皮卡的鎖鏈管行為，門上的鎖還要自己轉。兩層逐項檢查，勾起來就會跟闖關進度一起存在這台裝置，下次打開接著檢查。</p>
+
+<div class="check-panel">
+<div class="check-progress" role="status" aria-live="polite">
+<div class="check-rings" id="secRings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="txt"><b id="secProgressText">資安檢查：還沒開始，從第一層第一項來吧</b><br>
+勾選會自動保存到這台裝置，重新整理不會消失；換一台裝置不會同步。</div>
+<div class="check-num"><span id="secProgressNum">0</span><small> / 9</small></div>
+</div>
+
+<div class="check-grid">
+<div class="check-col">
+<h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><circle cx="12" cy="13.5" r="3.2"/><path d="M12 16.7V21"/></svg>
+第一層・行為安全</h3>
+<p>這一頁已經教過的誓約，寫進設定裡的那一層。確認你真的都寫了，再勾。</p>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-sec-check="behavior-ask"><span class="check-body">
+<span class="check-title">寄信、花錢、刪除、改行程，先問再動手</span>
+<span class="check-desc">情境：它把信寫好，先停下來給你看、等你點頭，而不是寄出後才通知你。訂東西付款、刪檔案、改行程也一樣，<b>第 5 關 AGENTS.md</b> 要寫明這幾件事。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="behavior-connector"><span class="check-body">
+<span class="check-title">連接器一個一個授權，先給唯讀</span>
+<span class="check-desc">情境：先只連信箱、只給讀取，看它整理重點準不準；穩了再考慮寄送這類寫入權限。不要第一天就把信箱、行事曆、雲端硬碟全部打開。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="behavior-paste"><span class="check-body">
+<span class="check-title">我知道：貼上設定不會自動連工具</span>
+<span class="check-desc">情境：把提示詞貼給 Muse 只是講規矩，不會自動開通你的信箱或行事曆。每個工具都要你另外一個一個授權，沒授權，它就看不到。</span></span></label>
+</div>
+</div>
+
+<div class="check-col">
+<h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>
+第二層・平台安全</h3>
+<p>提示詞管不到的那一層，要自己到 Muse 設定和各帳號裡做。做完一項勾一項。</p>
+<div class="check-list">
+<label class="check-item"><input type="checkbox" data-sec-check="platform-training"><span class="check-body">
+<span class="check-title">到 Muse 設定 Data Controls，關閉 AI 訓練</span>
+<span class="check-desc">情境：如果你不想讓對話用於 AI 訓練，要自己去關，寫在提示詞裡沒有用。打開 Muse 設定，找到 <b>Data Controls</b>，把 AI 訓練相關選項關閉。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="platform-authorizations"><span class="check-body">
+<span class="check-title">定期檢查已授權清單，沒有長期授權最好</span>
+<span class="check-desc">情境：長期授權就像給了備用鑰匙，之後不用每次敲門。敏感動作維持「每次跳核准卡問你」，你才看得到它正要做什麼；清單裡不需要的長期授權就收回。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="platform-disconnect"><span class="check-body">
+<span class="check-title">用不到的連接器，斷開它</span>
+<span class="check-desc">情境：連了卻沒在用的工具，就像一扇一直開著的門。盤點一次已連接的服務，沒在用的直接斷開，之後需要再連回來就好。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="platform-bank"><span class="check-body">
+<span class="check-title">不要連銀行帳戶</span>
+<span class="check-desc">情境：查餘額、看帳戶這種事，自己開銀行 app 看就好。最敏感的那道門不要開，AI 不需要碰你的錢。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="platform-2fa"><span class="check-body">
+<span class="check-title">重要帳號開兩步驟驗證</span>
+<span class="check-desc">情境：信箱、社群這類重要帳號，就算密碼外洩，還有手機核准這第二道門擋著。還沒開的，找個時間逐一打開。</span></span></label>
+<label class="check-item"><input type="checkbox" data-sec-check="platform-password"><span class="check-body">
+<span class="check-title">密碼只走安全輸入卡，不要貼在聊天室</span>
+<span class="check-desc">情境：需要登入時，用跳出來的安全輸入卡填密碼；任何人或 AI 要你把密碼直接貼在對話裡，先停下來。邀請碼可以分享，密碼不行。</span></span></label>
+</div>
+</div>
+</div>
+
+<p class="check-note" id="secCheckNote" role="status" aria-live="polite"><b>勾完不代表從此絕對安全</b>，平台和帳號的設定都可能隨時間改變。把這份清單當成定期回來走一遍的巡邏路線：授權清單看一眼、沒在用的連接器斷掉、重要帳號的兩步驟驗證還在不在，兩層都顧到，風險就留在你能掌握的範圍裡。</p>
+</div>
+</section>
+
 <!-- ===================== GENERATOR ===================== -->
 <section id="generator" aria-label="提示詞生成器">
-<div class="sec-head"><span class="no">CHAPTER 03</span>
+<div class="sec-head"><span class="no">CHAPTER 04</span>
 <h2>彙整總覽：檢查、選工具、複製提示詞</h2></div>
 <p class="lead">最後的提示詞，是由五關<b>修改後的文案原文彙整</b>而成，每段放在對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md 標題下，不會改寫你的文字。這裡是彙整總覽：五段文案同步顯示在這裡，在這裡直接再編輯任一段，也會同步回上面對應的關卡。還沒改的關卡，團長的範本不會放進你的提示詞。語言、語氣、角色、做事方式這些選項，是幫你改文案的捷徑：點選項會即時改寫文案裡對應那一行，文案才是最後進提示詞的內容，改哪邊都同步，提示詞不會另外重複輸出選項。最後選好「陸 你會用到的工具」，按「複製提示詞」貼到 Muse 的對話裡送出，設定就完成了。提示詞結尾還會請 Muse 設定完後主動問你第一件想交給它的事，貼完不會冷場，直接開始第一件任務。</p>
 
@@ -766,7 +872,7 @@ html{scroll-behavior:auto}
 
 <!-- ===================== FAQ ===================== -->
 <section aria-label="常見問題">
-<div class="sec-head"><span class="no">CHAPTER 04</span>
+<div class="sec-head"><span class="no">CHAPTER 05</span>
 <h2>新手常問的幾件事</h2></div>
 <p class="lead">卡住的時候先看這裡，大部分問題都是小事。</p>
 
@@ -1322,6 +1428,36 @@ if(al2) al2.textContent = asstName? a + "（你的 Muse）": "小光（範例）
 if(g) g.textContent = "收到，我先把五份設定寫好。之後我會叫你" + u + "，用你定的語氣回話；寄信、花錢、刪東西之前，都會先問你。你確認沒問題，我們就正式開始 — 第一件想交給我的事是什麼？";
 }
 
+/* ---------- 資安檢查清單：勾選跟進度一起本機保存 ---------- */
+var secChecks = Array.prototype.slice.call(document.querySelectorAll("[data-sec-check]"));
+var secRings = Array.prototype.slice.call(document.querySelectorAll("#secRings i"));
+function updateSecProgress(){
+var done = secChecks.filter(function(c){ return c.checked;}).length;
+var behaviorDone = secChecks.slice(0, 3).filter(function(c){ return c.checked;}).length;
+var platformDone = secChecks.slice(3).filter(function(c){ return c.checked;}).length;
+secChecks.forEach(function(c){
+var item = c.closest(".check-item");
+if(item) item.classList.toggle("is-done", c.checked);
+});
+secRings.forEach(function(r, i){ r.classList.toggle("on", i < done);});
+var numEl = $("secProgressNum"), txtEl = $("secProgressText");
+if(numEl) numEl.textContent = done;
+if(txtEl){
+txtEl.textContent =
+done === 0 ? "資安檢查：還沒開始，從第一層第一項來吧" :
+done === secChecks.length ? "資安檢查：兩層都檢查完了，鎖鏈與門鎖都顧到了" :
+"資安檢查：已勾 " + done + " / " + secChecks.length +
+"（行為安全 " + behaviorDone + " / 3、平台安全 " + platformDone + " / 6），還剩 " +
+(secChecks.length - done) + " 項";
+}
+}
+secChecks.forEach(function(c){
+c.addEventListener("change", function(){
+updateSecProgress();
+saveState();
+});
+});
+
 /* ---------- 本機保存：進度與文案存在這台裝置 ---------- */
 function saveState(){
 if(suppressSave) return;
@@ -1330,7 +1466,8 @@ try{
 var tools = pressedValues("toolChips","data-tool");
 localStorage.setItem(STORAGE_KEY, JSON.stringify({
 texts: stepTexts.map(function(ta){ return ta.value;}),
-tools: tools
+tools: tools,
+checks: secChecks.filter(function(c){ return c.checked;}).map(function(c){ return c.getAttribute("data-sec-check");})
 }));
 if(note){
 var d = new Date();
@@ -1359,9 +1496,15 @@ document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(
 c.setAttribute("aria-pressed", data.tools.indexOf(c.getAttribute("data-tool"))!== -1? "true": "false");
 });
 }
+if(data && Array.isArray(data.checks)){
+secChecks.forEach(function(c){
+c.checked = data.checks.indexOf(c.getAttribute("data-sec-check"))!== -1;
+});
+}
 }catch(e){ /* 讀不到保存就從範本開始 */}
 }
 loadState();
+updateSecProgress();
 build();
 
 /* ---------- 一鍵套用範例 / 身分範本 ---------- */
@@ -1421,6 +1564,8 @@ if(overviewTexts[i]) overviewTexts[i].value = TEMPLATES[i];
 document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(c){
 c.setAttribute("aria-pressed","false");
 });
+secChecks.forEach(function(c){ c.checked = false;});
+updateSecProgress();
 build();
 suppressSave = false;
 var note = $("saveNote");
