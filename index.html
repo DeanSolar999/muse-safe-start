@@ -15,6 +15,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -298,6 +299,53 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"+"; font-family:var(--latin); color:var(--gold-bright); font-size:1.3rem; flex:none}
 details[open] summary::before{content:"−"}
 details p{color:var(--ink2); margin:0 0 20px; max-width:44em}
+
+/* ---------------- 優化：範本套用 / 情境 / 對話預覽 / 分享 ---------------- */
+.hero-save{margin:18px 0 0;color:var(--gold-pale);font-size:.94rem;max-width:38em;display:flex;gap:12px;align-items:baseline}
+.hero-save::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:3px solid var(--gold-bright);box-shadow:0 0 12px rgba(232,199,102,.55);transform:translateY(2px)}
+.save-row{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px}
+.save-note{color:var(--ink3);font-size:.88rem}
+.reset-btn{background:none;border:0;color:var(--ink3);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 2px;min-height:36px}
+.reset-btn:hover{color:var(--scarlet)}
+.scenario{display:grid;border:1px solid var(--line);background:rgba(10,17,32,.55);margin:0 0 26px}
+@media (min-width:760px){.scenario{grid-template-columns:1fr 1fr}}
+.scenario>div{padding:16px 20px}
+.scenario>div+div{border-top:1px dashed rgba(224,69,90,.45)}
+@media (min-width:760px){.scenario>div+div{border-top:0;border-left:1px dashed rgba(224,69,90,.45)}}
+.scenario h5{margin:0 0 6px;font-family:var(--serif);color:var(--gold-bright);letter-spacing:.18em;font-size:.92rem}
+.scenario>div+div h5{color:var(--scarlet)}
+.scenario p{margin:0;color:var(--ink2);font-size:.96rem;line-height:1.8}
+.apply-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 4px}
+.apply-label{color:var(--ink2);font-size:.92rem;font-weight:700}
+.apply-btn{cursor:pointer;font:inherit;font-size:.92rem;font-weight:700;min-height:42px;padding:8px 18px;border-radius:2px;background:rgba(201,162,39,.1);color:var(--gold-bright);border:1px dashed var(--gold);transition:background .2s ease}
+.apply-btn:hover{background:rgba(201,162,39,.22)}
+.apply-note{color:var(--ink3);font-size:.88rem}
+.dialogue{border-top:1px solid var(--line);padding:34px 40px 38px;background:rgba(10,17,32,.45)}
+@media (max-width:760px){.dialogue{padding:26px 22px}}
+.dialogue h4{margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:1.3rem}
+.dialogue .dlg-sub{margin:0;color:var(--ink2);font-size:.95rem;max-width:42em}
+.chat{display:grid;gap:16px;max-width:780px;margin-top:24px}
+.turn{display:grid;gap:5px;max-width:88%}
+.turn.me{justify-self:end}
+.turn .who-label{font-size:.8rem;letter-spacing:.16em;color:var(--ink3);font-weight:700}
+.turn.me .who-label{text-align:right;color:var(--gold-bright)}
+.bubble{padding:13px 18px;border:1px solid var(--line);background:var(--panel2);line-height:1.8;color:var(--ink)}
+.turn.me .bubble{background:rgba(201,162,39,.14);border-color:var(--gold-line)}
+@media (max-width:760px){.turn{max-width:96%}}
+.invite-reminder{display:inline-block;margin:20px auto 0;padding:8px 20px;border:1px dashed var(--gold);color:var(--gold-pale);font-size:.94rem;font-weight:700}
+.share-panel{margin-top:84px;border:1px solid var(--gold-line);outline:1px solid var(--line);outline-offset:6px;padding:44px 40px;background:radial-gradient(640px 300px at 12% 0%,rgba(201,162,39,.12),transparent 70%),var(--panel)}
+@media (max-width:760px){.share-panel{padding:30px 22px;outline-offset:4px}}
+.share-grid{display:grid;gap:30px}
+@media (min-width:860px){.share-grid{grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}}
+.share-panel h2{margin-bottom:12px}
+.share-panel .share-lead{margin:0 0 26px;color:var(--ink2);max-width:34em}
+.share-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn-share-line{background:#057a3d;color:#fff;border:1px solid #057a3d}
+.btn-share-line:hover{background:#046332}
+.btn-share-fb{background:#1464cc;color:#fff;border:1px solid #1464cc}
+.btn-share-fb:hover{background:#0f53ab}
+.share-preview{margin:0;white-space:pre-line;font-family:var(--serif);font-size:1.02rem;line-height:2.05;color:var(--gold-pale);border:1px dashed var(--gold-line);background:rgba(7,11,22,.6);padding:20px 26px;word-break:break-word}
+.share-panel .copy-note{margin:14px 0 0}
 footer{padding:70px 0 44px; color:var(--ink3); font-size:.92rem}
 footer .wrap{border-top:1px solid var(--gold-line); padding-top:26px;
 display:grid; gap:8px}
@@ -330,6 +378,7 @@ html{scroll-behavior:auto}
 <a class="btn btn-gold" href="#quest">開始闖關</a>
 <a class="btn btn-ghost" href="#generator">直接做我的設定提示詞</a>
 </div>
+<p class="hero-save">進度與文案會自動存在這台裝置的瀏覽器裡，重新整理、關掉再打開同一台裝置，都能接著填，不用從頭來。換一台裝置不會同步，所以完成後記得複製提示詞帶走。</p>
 <p class="hero-invite">還沒有 Muse？<a href="#invite">先用邀請連結加入，48 小時內到設定兌換邀請碼 7UTC4F</a>，再回來填設定，順序才不會錯。</p>
 <div class="hero-meta">
 <span><b>05</b>份設定檔，五位獵人</span>
@@ -358,7 +407,7 @@ html{scroll-behavior:auto}
 <div class="progress-row" role="status" aria-live="polite">
 <div class="rings" id="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="txt"><b id="progressText">任務進度：還沒開始，先從第 1 關來吧</b><br>
-把每一關的團長文案改成你自己的，這一環就亮起，改好的文案即時彙整進最後的提示詞；五環改完，到下方總覽區選工具、複製提示詞。沒改的關卡不會把團長的範本放進你的提示詞。</div>
+把每一關的團長文案改成你自己的，這一環就亮起，改好的文案即時彙整進最後的提示詞；五環改完，到下方總覽區選工具、複製提示詞。沒改的關卡不會把團長的範本放進你的提示詞。<span class="save-row"><span class="save-note" id="saveNote" role="status" aria-live="polite">進度與文案會自動保存到這台裝置，重新整理不會消失。</span><button class="reset-btn" type="button" id="resetBtn">清除這台裝置的進度，重新開始</button></span></div>
 <div class="progress-num"><span id="progressNum">0</span><small> / 5</small></div>
 </div>
 
@@ -369,6 +418,7 @@ html{scroll-behavior:auto}
 <div>
 <div class="who"><span class="name">小傑</span><span class="epithet">— 出發的地圖</span></div>
 <div class="traits"><span>目標明確</span><span>好奇心旺盛</span><span>直來直往</span><span>說到做到</span></div>
+<div class="scenario"><div><h5>生活比喻</h5><p>像新夥伴第一天報到，先自我介紹：叫什麼名字、做什麼工作、平常忙什麼。介紹完，它才知道該怎麼幫你。</p></div><div><h5>不設定會怎樣</h5><p>它不知道該叫你什麼、你做什麼，每次回答都像在對陌生人說話；連時區都可能猜錯，提醒你開會的時間差了好幾個小時。</p></div></div>
 <div class="sketch">
 <div>
 <h4>人物素描</h4>
@@ -388,6 +438,7 @@ html{scroll-behavior:auto}
 <div class="step-fill" data-fill="0">
 <h4>換你改</h4>
 <p class="fill-sub">這是團長的文案，把它改成你自己的。改好後這一環就亮起，修改後的文案會原文彙整進最後的提示詞，也同步顯示在下方總覽區「壹 你是誰」。</p>
+<div class="apply-row"><span class="apply-label">不知道怎麼下筆？先套一個身分範本，再把＿＿改成你的：</span><button type="button" class="apply-btn" data-identity="0">上班族範本</button><button type="button" class="apply-btn" data-identity="1">社群小編範本</button><button type="button" class="apply-btn" data-identity="2">學生範本</button><span class="apply-note" data-apply-note aria-live="polite"></span></div>
 <label class="f"><span>USER.md 文案（直接在框裡改）</span><textarea class="template-text" data-template-text="0" aria-label="第 1 關 USER.md 文案編輯框">叫我團長，我是阿定，曜日羽球團團長
 平常最花時間在排行程、管社群和做報表
 時間一律用台北時間 UTC+8</textarea></label>
@@ -404,6 +455,7 @@ html{scroll-behavior:auto}
 <div>
 <div class="who"><span class="name">雷歐力</span><span class="epithet">— 一聽就知道的語氣</span></div>
 <div class="traits"><span>嘴硬心軟</span><span>重情義</span><span>講人話</span><span>關鍵時刻最可靠</span></div>
+<div class="scenario"><div><h5>生活比喻</h5><p>像跟朋友先講好聊天節奏：講話直接一點、不要長篇大論。節奏對了，相處起來才不累。</p></div><div><h5>不設定會怎樣</h5><p>一下正式得像公文，一下又寫一大篇，你每次都要再補一句「講重點就好」，糾正久了就不想用了。</p></div></div>
 <div class="sketch">
 <div>
 <h4>人物素描</h4>
@@ -423,6 +475,7 @@ html{scroll-behavior:auto}
 <div class="step-fill" data-fill="1">
 <h4>換你改</h4>
 <p class="fill-sub">這是團長的文案，把它改成你自己的。改好後這一環就亮起，修改後的文案會原文彙整進最後的提示詞，也同步顯示在下方總覽區「貳 說話方式」。</p>
+<div class="apply-row"><span class="apply-label">不知道怎麼下筆？</span><button type="button" class="apply-btn" data-apply-example="1" aria-label="一鍵套用範例再改（第 2 關 SOUL.md）">一鍵套用範例再改</button><span class="apply-note" data-apply-note aria-live="polite"></span></div>
 <label class="f"><span>SOUL.md 文案（直接在框裡改）</span><textarea class="template-text" data-template-text="1" aria-label="第 2 關 SOUL.md 文案編輯框">一律繁體中文，中英文和數字之間加半形空格
 語氣像可靠夥伴，自然、直接、有行動力
 回覆精簡扼要，不要制式客套話</textarea></label>
@@ -439,6 +492,7 @@ html{scroll-behavior:auto}
 <div>
 <div class="who"><span class="name">奇犽</span><span class="epithet">— 自己決定要成為誰</span></div>
 <div class="traits"><span>冷靜敏銳</span><span>不被安排</span><span>認定了就全心投入</span></div>
+<div class="scenario"><div><h5>生活比喻</h5><p>像幫新隊員取個代號、定好位置：你是秘書、是管家，還是學習夥伴。位置清楚，它才知道自己該站在哪裡。</p></div><div><h5>不設定會怎樣</h5><p>它就只是一個沒有名字的「AI」，不知道自己是秘書還是教練，回答的角色飄來飄去，你也不知道能把什麼事交給它。</p></div></div>
 <div class="sketch">
 <div>
 <h4>人物素描</h4>
@@ -458,6 +512,7 @@ html{scroll-behavior:auto}
 <div class="step-fill" data-fill="2">
 <h4>換你改</h4>
 <p class="fill-sub">這是團長的文案，把它改成你自己的。改好後這一環就亮起，修改後的文案會原文彙整進最後的提示詞，也同步顯示在下方總覽區「參 給助理一個身分」。</p>
+<div class="apply-row"><span class="apply-label">不知道怎麼下筆？</span><button type="button" class="apply-btn" data-apply-example="2" aria-label="一鍵套用範例再改（第 3 關 IDENTITY.md）">一鍵套用範例再改</button><span class="apply-note" data-apply-note aria-live="polite"></span></div>
 <label class="f"><span>IDENTITY.md 文案（直接在框裡改）</span><textarea class="template-text" data-template-text="2" aria-label="第 3 關 IDENTITY.md 文案編輯框">你的名字叫酷拉皮卡
 你是我的個人 AI 助理，負責調度、彙整和品質把關
 能分工的事就交給子代理平行處理（子代理就是把大任務拆給幾個小幫手平行處理），你負責最後檢查</textarea></label>
@@ -474,6 +529,7 @@ html{scroll-behavior:auto}
 <div>
 <div class="who"><span class="name">庫洛洛</span><span class="epithet">— 那本書</span></div>
 <div class="traits"><span>沉靜</span><span>博學</span><span>把一切收進書裡</span></div>
+<div class="scenario"><div><h5>生活比喻</h5><p>像夥伴隨身帶著一本筆記本，把你的習慣一頁一頁記下來，下次見面不用重新自我介紹。</p></div><div><h5>不設定會怎樣</h5><p>你說過不吃辣、每週三晚上有課，隔天它全忘了：點餐又推薦麻辣鍋，排行程又把事情排在週三晚上。</p></div></div>
 <div class="sketch">
 <div>
 <h4>人物素描</h4>
@@ -493,6 +549,7 @@ html{scroll-behavior:auto}
 <div class="step-fill" data-fill="3">
 <h4>換你改</h4>
 <p class="fill-sub">這是團長的文案，把它改成你自己的。改好後這一環就亮起，修改後的文案會原文彙整進最後的提示詞，也同步顯示在下方總覽區「肆 要它長期記住的事」。</p>
+<div class="apply-row"><span class="apply-label">不知道怎麼下筆？</span><button type="button" class="apply-btn" data-apply-example="3" aria-label="一鍵套用範例再改（第 4 關 MEMORY.md）">一鍵套用範例再改</button><span class="apply-note" data-apply-note aria-live="polite"></span></div>
 <label class="f"><span>MEMORY.md 文案（直接在框裡改）</span><textarea class="template-text" data-template-text="3" aria-label="第 4 關 MEMORY.md 文案編輯框">飲食是去鹽不沾醬的低鈉習慣
 家裡有一隻邊境牧羊犬 Hana
 財務相關的事一律集中處理，不跟一般檔案混放</textarea></label>
@@ -508,6 +565,7 @@ html{scroll-behavior:auto}
 <div>
 <div class="who"><span class="name">酷拉皮卡</span><span class="epithet">— 鎖鏈與誓約</span></div>
 <div class="traits"><span>冷靜縝密</span><span>誓約與制約</span><span>力量來自自己訂的規矩</span></div>
+<div class="scenario"><div><h5>生活比喻</h5><p>像酷拉皮卡的鎖鏈誓約：先講好哪些事它可以直接做、哪些事一定要先經過你，規矩越清楚，它越敢放手幫忙。</p></div><div><h5>不設定會怎樣</h5><p>它可能自作主張寄出你還沒確認的信、訂了你沒點頭的東西，或刪掉重要檔案，你都是事後才發現。</p></div></div>
 <div class="sketch">
 <div>
 <h4>人物素描</h4>
@@ -530,6 +588,7 @@ html{scroll-behavior:auto}
 <div class="step-fill" data-fill="4">
 <h4>換你改</h4>
 <p class="fill-sub">這是團長的文案，把它改成你自己的。改好後這一環就亮起，修改後的文案會原文彙整進最後的提示詞，也同步顯示在下方總覽區「伍 做事方式」。</p>
+<div class="apply-row"><span class="apply-label">不知道怎麼下筆？</span><button type="button" class="apply-btn" data-apply-example="4" aria-label="一鍵套用範例再改（第 5 關 AGENTS.md）">一鍵套用範例再改</button><span class="apply-note" data-apply-note aria-live="polite"></span></div>
 <label class="f"><span>AGENTS.md 文案（直接在框裡改）</span><textarea class="template-text" data-template-text="4" aria-label="第 5 關 AGENTS.md 文案編輯框">日常小事直接做，不用反覆問方向
 討論和評估的時候只給分析，先不要動手
 寄信或傳訊息給別人之前，一定要先問我
@@ -588,7 +647,7 @@ html{scroll-behavior:auto}
 <section id="generator" aria-label="提示詞生成器">
 <div class="sec-head"><span class="no">CHAPTER 03</span>
 <h2>彙整總覽：檢查、選工具、複製提示詞</h2></div>
-<p class="lead">最後的提示詞，是由五關<b>修改後的文案原文彙整</b>而成，每段放在對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md 標題下，不會改寫你的文字。這裡是彙整總覽：五段文案同步顯示在這裡，在這裡直接再編輯任一段，也會同步回上面對應的關卡。還沒改的關卡，團長的範本不會放進你的提示詞。語言、語氣、角色、做事方式這些選項，是幫你改文案的捷徑：點選項會即時改寫文案裡對應那一行，文案才是最後進提示詞的內容，改哪邊都同步，提示詞不會另外重複輸出選項。最後選好「陸 你會用到的工具」，按「複製提示詞」貼到 Muse 的對話裡送出，設定就完成了。</p>
+<p class="lead">最後的提示詞，是由五關<b>修改後的文案原文彙整</b>而成，每段放在對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md 標題下，不會改寫你的文字。這裡是彙整總覽：五段文案同步顯示在這裡，在這裡直接再編輯任一段，也會同步回上面對應的關卡。還沒改的關卡，團長的範本不會放進你的提示詞。語言、語氣、角色、做事方式這些選項，是幫你改文案的捷徑：點選項會即時改寫文案裡對應那一行，文案才是最後進提示詞的內容，改哪邊都同步，提示詞不會另外重複輸出選項。最後選好「陸 你會用到的工具」，按「複製提示詞」貼到 Muse 的對話裡送出，設定就完成了。提示詞結尾還會請 Muse 設定完後主動問你第一件想交給它的事，貼完不會冷場，直接開始第一件任務。</p>
 
 <div class="gen-shell">
 <div class="gen-head">
@@ -679,6 +738,16 @@ html{scroll-behavior:auto}
 </div>
 
 </div>
+<div class="dialogue" aria-label="範例對話預覽">
+<h4>設定生效後，它大概會這樣回你</h4>
+<p class="dlg-sub">先看一次範例對話，心裡有底再複製。名字會跟著你上面改好的文案變，還沒改之前先用範例名字示範；實際回覆會依你的設定而定。</p>
+<div class="chat">
+<div class="turn me"><span class="who-label" id="dlgUserLabel">你（範例：小安）</span><div class="bubble">（把上面彙整好的設定提示詞，整段貼上送出）</div></div>
+<div class="turn"><span class="who-label" id="dlgAssistantLabel">小光（範例）</span><div class="bubble" id="dlgGreeting">收到，我先把五份設定寫好。之後我會叫你小安，用你定的語氣回話；寄信、花錢、刪東西之前，都會先問你。你確認沒問題，我們就正式開始 — 第一件想交給我的事是什麼？</div></div>
+<div class="turn me"><span class="who-label">你</span><div class="bubble">幫我把明天的行程整理一下，順便看看有沒有重要的信</div></div>
+<div class="turn"><span class="who-label" id="dlgAssistantLabel2">小光（範例）</span><div class="bubble">好，我先把行程和信件重點整理給你看。需要回信的話，我會先寫好草稿等你點頭，不會直接寄出去。</div></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -692,6 +761,7 @@ html{scroll-behavior:auto}
 <a class="btn btn-ghost" href="https://muse.ai/join" target="_blank" rel="noopener">前往 muse.ai/join 加入</a>
 </div>
 <p class="copy-note" id="codeNote" role="status" aria-live="polite"></p>
+<p class="invite-reminder">提醒：邀請碼要在加入後 48 小時內到「設定」兌換，加入完就先兌換，不要拖到忘記</p>
 </div>
 
 <!-- ===================== FAQ ===================== -->
@@ -716,6 +786,25 @@ html{scroll-behavior:auto}
 <summary>子代理是什麼？新手需要管嗎？</summary>
 <p>遇到比較大的任務，Muse 可以把工作拆給幾個子代理平行處理，它自己負責調度和最後把關，就像團長帶隊分工一樣。新手不用特別設定，只要在 IDENTITY.md 寫清楚它的角色是「負責調度、彙整和品質把關」，它就會自己安排。</p>
 </details>
+</section>
+
+
+<section aria-label="分享給朋友">
+<div class="share-panel">
+<div class="share-grid">
+<div>
+<h2>把這條鎖鏈，分享給下一個新手</h2>
+<p class="share-lead">朋友剛加入 Muse 的時候，最需要的就是一份安全上手地圖。分享文案已經幫你寫好了，斷句、無標點、獵人感，一鍵就送出去。</p>
+<div class="share-actions">
+<a class="btn btn-share-line" id="shareLine" href="https://line.me/R/msg/text/?" target="_blank" rel="noopener">分享到 LINE</a>
+<a class="btn btn-share-fb" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdeansolar999.github.io%2Fmuse-safe-start%2F" target="_blank" rel="noopener">分享到 Facebook</a>
+<button class="btn btn-line" type="button" id="copyShareBtn">複製分享文案</button>
+</div>
+<p class="copy-note" id="shareNote" role="status" aria-live="polite"></p>
+</div>
+<pre class="share-preview" id="sharePreview" aria-label="分享文案預覽"></pre>
+</div>
+</div>
 </section>
 
 </main>
@@ -927,6 +1016,23 @@ var TEMPLATES = [
 "飲食是去鹽不沾醬的低鈉習慣\n家裡有一隻邊境牧羊犬 Hana\n財務相關的事一律集中處理，不跟一般檔案混放",
 "日常小事直接做，不用反覆問方向\n討論和評估的時候只給分析，先不要動手\n寄信或傳訊息給別人之前，一定要先問我\n花錢、訂東西或付款之前，一定要先問我\n刪除檔案或資料之前，一定要先問我\n新增、修改或取消行程之前，一定要先問我\n對外發布貼文或公開內容之前，一定要先問我"
 ];
+var IDENTITY_TEMPLATES = [
+"叫我＿＿，我是行銷企劃，平常在台北上班\n平常最花時間在寫文案、排行程和整理會議記錄\n時間一律用台北時間 UTC+8",
+"叫我＿＿，我是社群小編，負責經營品牌社群\n平常最花時間在想貼文、做圖文和回覆留言\n時間一律用台北時間 UTC+8",
+"叫我＿＿，我是大學生，正在讀＿＿系\n平常最花時間在上課、寫報告和準備考試\n時間一律用台北時間 UTC+8"
+];
+var IDENTITY_NAMES = ["上班族","社群小編","學生"];
+var EXAMPLES = [
+null,
+"一律繁體中文，中英文和數字之間加半形空格\n語氣像朋友一樣輕鬆聊天\n回覆適中就好，重點講清楚",
+"你的名字叫＿＿\n你是我的工作秘書，負責行程、信件和文件整理\n能分工的事就交給子代理平行處理，你負責最後檢查",
+"我不吃＿＿，點餐幫我避開\n家裡有＿＿（例如一隻貓叫 Momo，沒有就刪掉這行）\n每週＿＿固定有＿＿，不要排事情",
+"日常小事直接做，不用反覆問方向\n討論和評估的時候只給分析，先不要動手\n寄信或傳訊息給別人之前，一定要先問我\n花錢、訂東西或付款之前，一定要先問我\n刪除檔案或資料之前，一定要先問我\n新增、修改或取消行程之前，一定要先問我\n主動聯絡其他人之前，一定要先問我"
+];
+var SHARE_URL = "https://deansolar999.github.io/muse-safe-start/";
+var SHARE_TEXT = "第一次用 Muse\n就安全上手\n五份設定檔\n五位獵人帶路\n鎖鏈一環一環亮起\n誓約先訂好\n夥伴再上工\n邀請碼 7UTC4F\n加入後 48 小時內記得兌換";
+var STORAGE_KEY = "muse-safe-start-v1";
+var suppressSave = false;
 var HEADINGS = ["USER.md｜我是誰","SOUL.md｜說話方式","IDENTITY.md｜你的身分","MEMORY.md｜長期記住的事","AGENTS.md｜做事規則與安全線"];
 var genLabels = ["壹 你是誰","貳 說話方式","參 給助理一個身分","肆 要它長期記住的事","伍 做事方式"];
 var stepTexts = Array.prototype.slice.call(document.querySelectorAll("[data-template-text]"));
@@ -942,7 +1048,26 @@ var msgs = [
 function ringText(i){ return stepTexts[i] ? stepTexts[i].value : ""; }
 function isModified(i){
 var t = ringText(i).trim();
-return t !== "" && t !== TEMPLATES[i].trim();
+return t !== "" && t !== TEMPLATES[i].trim() && t.indexOf("＿＿") === -1 && !isUntouchedExample(i);
+}
+function isUntouchedExample(i){
+var t = ringText(i).trim();
+if(EXAMPLES[i] && t === EXAMPLES[i].trim()) return true;
+if(i === 0 && IDENTITY_TEMPLATES.some(function(x){ return t === x.trim(); })) return true;
+return false;
+}
+function hasPlaceholder(i){ return ringText(i).indexOf("＿＿")!== -1;}
+/* 易讀格式：每條一行加「・」，原文不改寫，只調整呈現 */
+function formatLines(text){
+return text.trim().split("\n").map(function(line){
+var t = line.trim();
+if(t === "") return "";
+if(/^[・\-•*]/.test(t) || /^\d+[.、)]/.test(t)) return t;
+return "・" + t;
+}).join("\n");
+}
+function formatSection(i){
+return "\u3010" + HEADINGS[i] + "\u3011\n" + formatLines(ringText(i));
 }
 function refreshProgress(){
 var done = steps.filter(function(st){ return st.classList.contains("done");}).length;
@@ -966,18 +1091,26 @@ steps[i].classList.toggle("done", modified);
 if(!modified) unmodified.push(genLabels[i]);
 var btn = steps[i].querySelector("[data-done]");
 var hint = steps[i].querySelector(".done-hint");
+var placeholder = hasPlaceholder(i);
+var untouched = placeholder || isUntouchedExample(i);
 btn.disabled = !modified;
 btn.textContent = !modified ? "完成這一環" :
 (i === 4 ? "完成這一環，去選工具並複製提示詞" : "完成這一環，前往下一關");
 btn.setAttribute("aria-label", btn.textContent + "（第 " + (i+1) + " 關 " + genLabels[i] + "）");
-if(hint) hint.textContent = !modified ?
-"先把範例改成你自己的，哪怕只改稱呼也算" :
+if(hint) hint.textContent = untouched ?
+(placeholder ? "範例套好了，把＿＿的地方改成你自己的，這一環才算完成" :
+"範例套好了，再微調一處成你自己的，哪怕改一個詞，這一環才算完成") :
+(!modified ? "先把範例改成你自己的，哪怕只改稱呼也算" :
 (i === 4 ? "這一環改好了，按下去前往下方總覽區選工具（陸）並複製提示詞。" :
-"這一環改好了，按下去前往下一關；文案已經原文彙整進提示詞。");
+"這一環改好了，按下去前往下一關；文案已經原文彙整進提示詞。"));
 var preview = steps[i].querySelector("[data-preview]");
 if(preview){
 if(modified){
-preview.textContent = "這一環修改後的文案會這樣進你的提示詞：\n【" + HEADINGS[i] + "】\n" + ringText(i).trim();
+preview.textContent = "這一環修改後的文案會這樣進你的提示詞：\n" + formatSection(i);
+} else if(untouched){
+preview.textContent = placeholder ?
+"範例已套用，還差一步：把＿＿的地方改成你自己的，這一環就會以【" + HEADINGS[i] + "】段落、照你的原文進提示詞。" :
+"範例已套用，還差一步：再微調一處成你自己的，這一環就會以【" + HEADINGS[i] + "】段落、照你的原文進提示詞。";
 } else if(ringText(i).trim() === ""){
 preview.textContent = "這一環現在是空的，不會放進你的提示詞。把文案寫回來、改成你自己的，就會以【" + HEADINGS[i] + "】段落進提示詞。";
 } else {
@@ -987,7 +1120,9 @@ preview.textContent = "這一環還沒改，團長的範本不會放進你的提
 var status = document.querySelector('[data-overview-status="' + i + '"]');
 if(status){
 status.textContent = modified ? "這一環已改好，會原文放進提示詞。" :
-"這一環還沒改，團長的範本不會放進提示詞；把上面框裡的文案改成你自己的就會加入。";
+(untouched ? (placeholder ? "範例已套用，把＿＿的地方改成你自己的，這一環就會放進提示詞。" :
+"範例已套用，再微調一處成你自己的，這一環就會放進提示詞。") :
+"這一環還沒改，團長的範本不會放進提示詞；把上面框裡的文案改成你自己的就會加入。");
 status.classList.toggle("is-done", modified);
 }
 }
@@ -1136,14 +1271,16 @@ build();
 function build(){
 var tools = pressedValues("toolChips","data-tool");
 var out = [];
-out.push("你好，這是我的個人 AI 設定。請把下面設定分別寫進對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md，寫好後只在最後用三到五句複述：你會怎麼稱呼我、你會用什麼語氣跟我說話、哪些事你會先問我。等我確認後，這份設定才正式生效。");
+out.push("你好，這是我的個人 AI 設定。");
+out.push("請把下面設定分別寫進對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md。");
+out.push("寫好後，只在最後用三到五句複述：你會怎麼稱呼我、你會用什麼語氣跟我說話、哪些事你會先問我。");
+out.push("等我確認後，這份設定才正式生效。");
 var modifiedCount = 0;
 for(var i = 0; i < 5; i++){
 if(!isModified(i)) continue;
 modifiedCount++;
 out.push("");
-out.push("【" + HEADINGS[i] + "】");
-out.push(ringText(i).trim());
+out.push(formatSection(i));
 }
 out.push("");
 out.push("【連接器｜工具授權】");
@@ -1154,13 +1291,150 @@ out.push("・一開始先以「讀取」為主；要寄送、寫入或更動資�
 } else {
 out.push("・我目前先不連接任何工具（連接器就是讓 AI 能用信箱、行事曆等工具的開關），先用對話幫我就好；之後需要時，我會再一個一個授權給你");
 }
+out.push("");
+out.push("【設定完成後】");
+out.push("等我確認設定正式生效後，請你主動問我：第一件想交給你的事是什麼？我們直接從第一件任務開始，不要只停在複述確認。");
 $("promptOut").textContent = out.join("\n");
 var pct = Math.round(modifiedCount / 5 * 100);
 $("meterBar").style.width = pct + "%";
 $("meterText").textContent = "已改好 " + modifiedCount + " / 5 環" + (modifiedCount === 5 ? "，五環都完成了" : "");
 syncState();
+updateDialogue();
+saveState();
 }
+
+/* ---------- 範例對話預覽：名字跟著文案變 ---------- */
+function extractName(i, pattern){
+if(!isModified(i)) return "";
+var m = ringText(i).match(pattern);
+if(!m) return "";
+var name = m[1].trim();
+return (name && name.indexOf("＿＿") === -1)? name: "";
+}
+function updateDialogue(){
+var userName = extractName(0, /叫我([^，,。\n]+)/);
+var asstName = extractName(2, /你的名字叫([^，,。\n]+)/);
+var u = userName || "小安", a = asstName || "小光";
+var ul = $("dlgUserLabel"), al = $("dlgAssistantLabel"), al2 = $("dlgAssistantLabel2"), g = $("dlgGreeting");
+if(ul) ul.textContent = userName? "你（" + u + "）": "你（範例：小安）";
+if(al) al.textContent = asstName? a + "（你的 Muse）": "小光（範例）";
+if(al2) al2.textContent = asstName? a + "（你的 Muse）": "小光（範例）";
+if(g) g.textContent = "收到，我先把五份設定寫好。之後我會叫你" + u + "，用你定的語氣回話；寄信、花錢、刪東西之前，都會先問你。你確認沒問題，我們就正式開始 — 第一件想交給我的事是什麼？";
+}
+
+/* ---------- 本機保存：進度與文案存在這台裝置 ---------- */
+function saveState(){
+if(suppressSave) return;
+var note = $("saveNote");
+try{
+var tools = pressedValues("toolChips","data-tool");
+localStorage.setItem(STORAGE_KEY, JSON.stringify({
+texts: stepTexts.map(function(ta){ return ta.value;}),
+tools: tools
+}));
+if(note){
+var d = new Date();
+var hh = ("0" + d.getHours()).slice(-2), mm = ("0" + d.getMinutes()).slice(-2);
+note.textContent = "已自動保存到這台裝置（" + hh + ":" + mm + "），重新整理或下次打開同一台裝置都能接著填。";
+}
+}catch(e){
+if(note) note.textContent = "這台裝置的瀏覽器不允許本機保存，離開或重新整理前，記得先複製提示詞帶走。";
+}
+}
+function loadState(){
+try{
+var raw = localStorage.getItem(STORAGE_KEY);
+if(!raw) return;
+var data = JSON.parse(raw);
+if(data && Array.isArray(data.texts)){
+data.texts.forEach(function(t, i){
+if(typeof t === "string" && stepTexts[i]){
+stepTexts[i].value = t;
+if(overviewTexts[i]) overviewTexts[i].value = t;
+}
+});
+}
+if(data && Array.isArray(data.tools)){
+document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(c){
+c.setAttribute("aria-pressed", data.tools.indexOf(c.getAttribute("data-tool"))!== -1? "true": "false");
+});
+}
+}catch(e){ /* 讀不到保存就從範本開始 */}
+}
+loadState();
 build();
+
+/* ---------- 一鍵套用範例 / 身分範本 ---------- */
+function applyExample(btn, ring, text, label){
+var note = btn.parentElement.querySelector("[data-apply-note]");
+if(isModified(ring) && ringText(ring).trim()!== text.trim() && btn.getAttribute("data-armed")!== "1"){
+btn.setAttribute("data-armed","1");
+var original = btn.textContent;
+btn.textContent = "會覆蓋你改好的文案，再按一次確定";
+setTimeout(function(){ btn.removeAttribute("data-armed"); btn.textContent = original;}, 3500);
+return;
+}
+btn.removeAttribute("data-armed");
+setRingText(ring, text);
+if(note) note.textContent = label + "套好了，再微調一處成你自己的（有＿＿的地方先填好），這一環就亮起。";
+var ta = stepTexts[ring];
+if(ta){
+ta.focus();
+var idx = ta.value.indexOf("＿＿");
+if(idx!== -1){ try{ ta.setSelectionRange(idx, idx + 2);}catch(e){}}
+}
+}
+document.querySelectorAll("[data-identity]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var k = parseInt(btn.getAttribute("data-identity"), 10);
+applyExample(btn, 0, IDENTITY_TEMPLATES[k], IDENTITY_NAMES[k] + "範本");
+});
+});
+document.querySelectorAll("[data-apply-example]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var ring = parseInt(btn.getAttribute("data-apply-example"), 10);
+applyExample(btn, ring, EXAMPLES[ring], "範例");
+});
+});
+
+/* ---------- 清除進度 ---------- */
+var resetBtn = $("resetBtn");
+if(resetBtn){
+resetBtn.addEventListener("click", function(){
+if(resetBtn.getAttribute("data-armed")!== "1"){
+resetBtn.setAttribute("data-armed","1");
+resetBtn.textContent = "確定要清除這台裝置保存的進度和文案？再按一次確定";
+setTimeout(function(){
+resetBtn.removeAttribute("data-armed");
+resetBtn.textContent = "清除這台裝置的進度，重新開始";
+}, 3500);
+return;
+}
+resetBtn.removeAttribute("data-armed");
+resetBtn.textContent = "清除這台裝置的進度，重新開始";
+try{ localStorage.removeItem(STORAGE_KEY);}catch(e){}
+suppressSave = true;
+for(var i = 0; i < 5; i++){
+if(stepTexts[i]) stepTexts[i].value = TEMPLATES[i];
+if(overviewTexts[i]) overviewTexts[i].value = TEMPLATES[i];
+}
+document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(c){
+c.setAttribute("aria-pressed","false");
+});
+build();
+suppressSave = false;
+var note = $("saveNote");
+if(note) note.textContent = "已清除這台裝置保存的進度，從第 1 關重新開始；之後的修改會再自動保存。";
+window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches? "auto": "smooth"});
+});
+}
+
+/* ---------- 分享到 LINE / Facebook ---------- */
+var sharePreview = $("sharePreview");
+if(sharePreview) sharePreview.textContent = SHARE_TEXT + "\n" + SHARE_URL;
+var shareLine = $("shareLine"), shareFb = $("shareFb");
+if(shareLine) shareLine.href = "https://line.me/R/msg/text/?" + encodeURIComponent(SHARE_TEXT + "\n" + SHARE_URL);
+if(shareFb) shareFb.href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(SHARE_URL) + "&quote=" + encodeURIComponent(SHARE_TEXT);
 
 /* ---------- Copy helpers ---------- */
 function copyText(text, noteEl, okMsg){
@@ -1199,6 +1473,12 @@ copyText($("promptOut").textContent, $("copyNote"), "複製好了！打開 Muse 
 $("copyCodeBtn").addEventListener("click", function(){
 copyText("7UTC4F", $("codeNote"), "邀請碼複製好了，加入後記得在 48 小時內到設定兌換。");
 });
+var copyShareBtn = $("copyShareBtn");
+if(copyShareBtn){
+copyShareBtn.addEventListener("click", function(){
+copyText(SHARE_TEXT + "\n" + SHARE_URL, $("shareNote"), "分享文案複製好了，貼到 LINE 群組或 Facebook 就能用。");
+});
+}
 $("dlBtn").addEventListener("click", function(){
 if(!leftoverGuard($("copyNote"))) return;
 var blob = new Blob([$("promptOut").textContent], {type:"text/plain;charset=utf-8"});
