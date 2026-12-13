@@ -295,14 +295,13 @@ background:linear-gradient(165deg, rgba(24,16,34,.85), rgba(13,21,38,.92) 55%); 
 display:flex; align-items:center; gap:12px}
 .safe-col h3 svg{flex:none; color:var(--gold-bright)}
 .safe-col > p{color:var(--ink2); margin:0 0 16px}
-.ask-list{list-style:none; margin:0; padding:0}
-.ask-list li{display:flex; gap:16px; align-items:baseline; padding:11px 2px; border-top:1px solid var(--line)}
-.ask-list .x,.ask-list .ok{flex:none; font-size:.8rem; font-weight:700; letter-spacing:.18em;
-padding:2px 10px; border:1px solid}
-.ask-list .x{color:var(--scarlet); border-color:var(--scarlet-deep)}
-.ask-list .ok{color:var(--gold-bright); border-color:var(--gold-line)}
+.safe-col > p b{color:var(--gold-pale)}
+.safety-cta{margin-top:30px; padding-top:24px; border-top:1px dashed var(--gold-line);
+display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center}
+.safety-cta p{margin:0; flex:1 1 280px; color:var(--ink2); line-height:1.8}
+.safety-cta p b{color:var(--gold-bright)}
 
-/* ---------------- 資安檢查清單 ---------------- */
+/* ---------------- 規矩檢查：9 條按鈕 + 6 項自己做 ---------------- */
 .check-panel{border:1px solid var(--gold-line); outline:1px solid var(--line); outline-offset:6px;
 background:linear-gradient(165deg, rgba(13,21,38,.92), rgba(24,16,34,.85) 60%); padding:40px 40px 34px; margin-top:8px}
 @media (max-width:760px){.check-panel{padding:28px 22px 24px; outline-offset:4px}}
@@ -316,13 +315,41 @@ transition:border-color .35s ease, box-shadow .35s ease}
 .check-progress .txt b{color:var(--ink)}
 .check-num{font-family:var(--latin); font-size:1.7rem; color:var(--gold-bright); line-height:1}
 .check-num small{color:var(--ink3); font-size:.95rem}
-.check-grid{display:grid; gap:8px 52px}
-@media (min-width:900px){.check-grid{grid-template-columns:1fr 1fr}}
 .check-col h3{margin:22px 0 6px; font-family:var(--serif); font-weight:900; font-size:1.35rem;
 display:flex; align-items:center; gap:12px; line-height:1.5}
 .check-col h3 svg{flex:none; color:var(--gold-bright)}
 .check-col > p{color:var(--ink2); margin:0 0 10px}
+.check-col > p b{color:var(--gold-pale)}
+.manual-col{margin-top:34px}
 .check-list{display:grid}
+.rule-grid{display:grid; gap:0 44px}
+@media (min-width:900px){.rule-grid{grid-template-columns:1fr 1fr}
+.manual-grid{grid-template-columns:1fr 1fr; gap:0 44px}}
+.rule-card{flex-direction:column; align-items:stretch; cursor:default; gap:0}
+.rule-card.is-warn{background:rgba(224,69,90,.07); box-shadow:inset 3px 0 0 var(--scarlet)}
+.rule-toggle{display:flex; gap:16px; align-items:flex-start; width:100%; min-height:48px;
+padding:0; margin:0; background:none; border:0; color:inherit; font:inherit;
+text-align:left; cursor:pointer}
+.rule-toggle:focus-visible{outline:2px solid var(--gold-bright); outline-offset:4px}
+.rule-box{appearance:none; flex:none; width:24px; height:24px; margin:3px 0 0;
+border:1.5px solid var(--gold); background:rgba(7,11,22,.7); border-radius:2px;
+display:grid; place-content:center; transition:background .2s ease, border-color .2s ease}
+.rule-box::before{content:""; width:14px; height:14px; background:#1d1503;
+transform:scale(0); transition:transform .18s ease;
+clip-path:polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%)}
+.rule-card.is-done .rule-box{background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border-color:var(--gold-bright)}
+.rule-card.is-done .rule-box::before{transform:scale(1)}
+.rule-card.is-warn .rule-box{border-color:var(--scarlet)}
+.rule-toggle:hover .rule-box{border-color:var(--gold-bright)}
+.check-status{justify-self:start; font-size:.84rem; font-weight:700; line-height:1.6;
+color:var(--gold-bright); border:1px solid var(--gold-line); border-radius:999px; padding:1px 12px}
+.rule-card.is-warn .check-status{color:#ff9dab; border-color:rgba(224,69,90,.55)}
+.check-detail{color:var(--gold-pale); font-size:.92rem; line-height:1.75}
+.rule-card.is-warn .check-detail{color:#ffb3bc}
+.rule-hint{color:var(--ink3); font-size:.86rem; line-height:1.65}
+.rule-restore{align-self:flex-start; margin:10px 0 2px 40px}
+.rule-restore[hidden]{display:none}
+@media (max-width:640px){.rule-restore{margin-left:0}}
 .check-item{display:flex; gap:16px; align-items:flex-start; padding:16px 4px;
 border-top:1px solid var(--line); cursor:pointer; min-height:48px}
 .check-item input[type="checkbox"]{appearance:none; -webkit-appearance:none; flex:none;
@@ -499,7 +526,7 @@ html{scroll-behavior:auto}
 <a class="mode-card full" href="#quest">
 <span class="mode-time">10–15<small>分鐘</small></span>
 <span class="mode-title">完整版，五關闖完</span>
-<span class="mode-desc">跟著五位獵人一關一關改文案，記憶、安全線都一次寫清楚。資安檢查可以先跳過，設定完再回來勾。</span>
+<span class="mode-desc">跟著五位獵人一關一關改文案，記憶、安全線都一次寫清楚。安全規矩頁面先幫你勾好，設定完再回來確認就好。</span>
 <span class="mode-status" id="fullStatus">開始完整闖關 →</span>
 </a>
 </div>
@@ -519,7 +546,7 @@ html{scroll-behavior:auto}
 <section id="quick" aria-label="快速版">
 <div class="sec-head"><span class="no">QUICK START</span>
 <h2>快速版：5 題，3 分鐘，先讓夥伴上工</h2></div>
-<p class="lead">不用先讀完整頁，也不用懂程式，改字就好 — 這裡連字都不用改，<b>點選項就好</b>，不合用再自己填。5 題選完，下面直接生成易讀格式的提示詞，可以複製或下載。你的答案會<b>同步寫回下面五關的文案</b>：稱呼進第 1 關、語氣進第 2 關、助理名字進第 3 關、規矩進第 5 關、工具進總覽區「陸」。之後想補完整版，從五關接著改就好，不用重填。<b>資安檢查可以先跳過</b>，設定完、貼好提示詞，再回來逐項勾。</p>
+<p class="lead">不用先讀完整頁，也不用懂程式，改字就好 — 這裡連字都不用改，<b>點選項就好</b>，不合用再自己填。5 題選完，下面直接生成易讀格式的提示詞，可以複製或下載。你的答案會<b>同步寫回下面五關的文案</b>：稱呼進第 1 關、語氣進第 2 關、助理名字進第 3 關、規矩進第 5 關、工具進總覽區「陸」。之後想補完整版，從五關接著改就好，不用重填。<b>安全規矩可以先跳過</b>：9 條規矩按鈕頁面先幫你全勾好，會寫進提示詞；設定完、貼好提示詞，再回來逐條確認，下面要自己去設定做的 6 項也之後再勾。</p>
 
 <div class="quick-panel" id="quickPanel" hidden>
 <div class="quick-head">
@@ -611,7 +638,7 @@ html{scroll-behavior:auto}
 
 <div class="quick-result" id="quickResult" hidden>
 <h4>生成好了，這就是你的設定提示詞</h4>
-<p class="sync-note">複製後打開 Muse，開新對話整段貼上送出就好。你的 5 個答案已經<b>同步寫回五關文案</b>，進度也存在這台裝置；之後回來補完整版，從五關接著改，不用重填。<b>資安檢查可以先跳過</b>，設定完再回來勾。</p>
+<p class="sync-note">複製後打開 Muse，開新對話整段貼上送出就好。你的 5 個答案已經<b>同步寫回五關文案</b>，進度也存在這台裝置；之後回來補完整版，從五關接著改，不用重填。<b>安全規矩可以先跳過</b>，9 條規矩已先幫你勾好並寫進提示詞，設定完再回來逐條確認。</p>
 <pre id="quickOut" aria-label="快速版生成的設定提示詞" tabindex="0"></pre>
 <div class="out-actions">
 <button class="btn btn-gold" type="button" id="quickCopyBtn">複製提示詞</button>
@@ -620,7 +647,7 @@ html{scroll-behavior:auto}
 <p class="copy-note" id="quickNote" role="status" aria-live="polite"></p>
 <div class="quick-next">
 <a class="btn btn-ghost" href="#step-1">接著補完整版，從第 1 關開始</a>
-<a class="btn btn-ghost" href="#security-check">設定完回來做資安檢查</a>
+<a class="btn btn-ghost" href="#security-check">設定完回來檢查規矩</a>
 </div>
 </div>
 </div>
@@ -944,98 +971,187 @@ html{scroll-behavior:auto}
 <section aria-label="安全規則">
 <div class="sec-head"><span class="no">CHAPTER 02</span>
 <h2>安全上手的核心：先問，再動手</h2></div>
-<p class="lead">就像酷拉皮卡的誓約，安全不是靠限制它變弱，而是靠<b>規矩寫得夠清楚</b>。你不用改什麼系統設定檔，也不用背一串危險指令。在 Muse，安全是靠兩件事把關 — 你在 AGENTS.md 寫明的<b>事前確認規則</b>，加上每個工具<b>連接器</b>（就是讓 AI 能用你的信箱、行事曆等工具的開關）的授權範圍。兩件事都做好，就能放心讓它幫忙。<b>放心：貼上這份設定不會自動連接你的信箱或行事曆，工具要你另外一個一個授權才會開。</b></p>
+<p class="lead">不用背術語，也不用改什麼系統設定。安全就靠一句話：<b>重要的事，先問你再做</b>。下一章把規矩做成 9 顆按鈕，頁面先幫你全部勾好，你只要看一遍，不想要的點掉就好。打勾的規矩會寫進最後提示詞收尾的【安全規矩】區，貼給你的 Muse；取消的就不會進去，頁面也會提醒你。<b>放心：貼上設定不會自己連上你的信箱或行事曆，工具要你另外一個一個授權才會開。</b></p>
 
 <div class="safety-panel">
 <div class="safety-grid">
 <div class="safe-col">
 <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-這幾件事，一定要先問你</h3>
-<p>寫進 AGENTS.md，講一次就好。之後它每次碰到這些事，都會先停下來等你點頭。</p>
-<ul class="ask-list">
-<li><span class="x">先問</span><span>寄出任何信件或訊息給別人</span></li>
-<li><span class="x">先問</span><span>花錢、訂東西、付款</span></li>
-<li><span class="x">先問</span><span>刪除檔案、取消預約</span></li>
-<li><span class="x">先問</span><span>新增、修改或取消行程</span></li>
-<li><span class="x">先問</span><span>對外發布貼文或公開內容</span></li>
-<li><span class="x">先問</span><span>主動聯絡其他人</span></li>
-</ul>
+這些事，先問你再做</h3>
+<p>寄信回訊息、改行程、花錢訂東西、刪資料、把你的資料交給別人 — 這幾件事影響最大，所以規矩先講好：它先把草稿或選項給你看，<b>你點頭，它才動手</b>。就像酷拉皮卡的鎖鏈，點綴一句就好，重點是規矩寫清楚。</p>
+<p>每一條都是一顆按鈕，在下一章逐條勾選，不用自己打字，也不用回頭對照文案，頁面會自動檢查。</p>
 </div>
 <div class="safe-col">
 <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-連接器授權，開多少給多少</h3>
-<p>信箱、行事曆、雲端硬碟這些工具，是透過「連接器」一個一個授權的。原則很簡單：</p>
-<ul class="ask-list">
-<li><span class="ok">原則</span><span>只連你真的會用到的工具，沒用到的先不要開</span></li>
-<li><span class="ok">原則</span><span>先給「讀取」就好，寫入和寄送類的權限，確認規則寫好再開</span></li>
-<li><span class="ok">原則</span><span>邀請碼、密碼、API 金鑰（就是一組不能外流的密碼鑰匙）這類秘密，不要貼在對話裡分享給別人</span></li>
-<li><span class="ok">原則</span><span>重要的事，它可以主動提醒你，但動手前一樣先問</span></li>
-</ul>
+連工具，慢慢來</h3>
+<p>信箱、行事曆、雲端硬碟這些工具，只連你真的會用的，<b>一個一個授權</b>。先讓它只能看和整理，要寄送或改資料，另外先問你；不用了就斷開，權限不是給了就一輩子。</p>
+<p>密碼和驗證碼不要貼在對話裡，需要登入時用安全輸入卡。這幾條也都在下一章的按鈕裡，勾好就一起進提示詞。</p>
 </div>
+</div>
+<div class="safety-cta">
+<p>9 條規矩已經先幫你勾好，<b>看一遍就好</b>，不合用的點掉，提示詞會即時跟著變。</p>
+<a class="btn btn-gold" href="#security-check">去看 9 條安全規矩按鈕</a>
 </div>
 </div>
 </section>
 
 <!-- ===================== SECURITY CHECK ===================== -->
-<section id="security-check" aria-label="資安檢查">
+<section id="security-check" aria-label="檢查你的規矩">
 <div class="sec-head"><span class="no">CHAPTER 03</span>
-<h2>資安檢查：鎖鏈有兩層，行為與平台都要顧</h2></div>
-<p class="lead">先講實話：前面五關的設定，擋得住的是「<b>AI 自作主張</b>」；平台本身的資料與權限設定，提示詞改不了，要你自己到設定裡動手。<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分一層一層顧好 — 就像酷拉皮卡的鎖鏈管行為，門上的鎖還要自己轉。兩層逐項檢查，勾起來就會跟闖關進度一起存在這台裝置，下次打開接著檢查。<b>這一章可以先跳過</b>：先把設定做完、提示詞貼好，再回來逐項勾也可以，不影響前面的設定。</p>
+<h2>檢查一下：你的規矩寫好了嗎</h2></div>
+<p class="lead">不用你自己對照找。上面 <b>9 條是寫給 Muse 的規矩</b>，頁面先幫你全部勾好，也會自動檢查第 5 關的文案：文案裡有的，會顯示「已寫進你的規矩」；你把某條刪掉，頁面會跳提醒並取消打勾，按「一鍵補回去」就加回來。你也可以自己點卡片取消，<b>取消的規矩不會進提示詞</b>。打勾的規矩會出現在最後提示詞收尾的【安全規矩】區，預覽、複製、下載都同步。下面 <b>6 項是你要自己去設定裡做的事</b>，頁面沒辦法替你按，做完再勾，這 6 項不會進提示詞。先講實話：<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分顧好。這一章可以先跳過，設定完再回來逐條確認。</p>
 
 <div class="check-panel">
 <div class="check-progress" role="status" aria-live="polite">
-<div class="check-rings" id="secRings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="txt"><b id="secProgressText">資安檢查：還沒開始，從第一層第一項來吧</b><br>
-勾選會自動保存到這台裝置，重新整理不會消失；換一台裝置不會同步。可以先跳過，設定完再回來勾。</div>
-<div class="check-num"><span id="secProgressNum">0</span><small> / 9</small></div>
+<div class="check-rings" id="secRings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="txt"><b id="secProgressText">安全規矩 9 條已先幫你勾好，下面 6 項之後自己做</b><br>
+勾選會自動保存到這台裝置，重新整理不會消失；換一台裝置不會同步。可以先跳過，設定完再回來確認。</div>
+<div class="check-num"><span id="secProgressNum">9</span><small> / 15</small></div>
 </div>
 
-<div class="check-grid">
 <div class="check-col">
 <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><circle cx="12" cy="13.5" r="3.2"/><path d="M12 16.7V21"/></svg>
-第一層・行為安全</h3>
-<p>這一頁已經教過的誓約，寫進設定裡的那一層。確認你真的都寫了，再勾。</p>
-<div class="check-list">
-<label class="check-item"><input type="checkbox" data-sec-check="behavior-ask"><span class="check-body">
-<span class="check-title">寄信、花錢、刪除、改行程，先問再動手</span>
-<span class="check-desc">情境：它把信寫好，先停下來給你看、等你點頭，而不是寄出後才通知你。訂東西付款、刪檔案、改行程也一樣，<b>第 5 關 AGENTS.md</b> 要寫明這幾件事。</span></span></label>
-<label class="check-item"><input type="checkbox" data-sec-check="behavior-connector"><span class="check-body">
-<span class="check-title">連接器一個一個授權，先給唯讀</span>
-<span class="check-desc">情境：先只連信箱、只給讀取，看它整理重點準不準；穩了再考慮寄送這類寫入權限。不要第一天就把信箱、行事曆、雲端硬碟全部打開。</span></span></label>
-<label class="check-item"><input type="checkbox" data-sec-check="behavior-paste"><span class="check-body">
-<span class="check-title">我知道：貼上設定不會自動連工具</span>
-<span class="check-desc">情境：把提示詞貼給 Muse 只是講規矩，不會自動開通你的信箱或行事曆。每個工具都要你另外一個一個授權，沒授權，它就看不到。</span></span></label>
+上面 9 條：寫給 Muse 的規矩</h3>
+<p>建議全部勾好，看一遍就好。不想要哪一條，點卡片取消，提示詞裡那一行會即時消失，頁面也會提醒你；想加回來，再點一次或按「一鍵補回去」。</p>
+<div class="rule-grid">
+<div class="check-item rule-card is-done" data-rule-card="mail">
+<button type="button" class="rule-toggle" data-rule-toggle="mail" aria-pressed="true" aria-label="寄信、回訊息給別人，先問我，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">寄信、回訊息給別人，先問我</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：它先把草稿寫好給你看，你點頭才寄出，不會自己回覆客人或朋友。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="mail" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="schedule">
+<button type="button" class="rule-toggle" data-rule-toggle="schedule" aria-pressed="true" aria-label="新增、修改、取消行程，先問我，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">新增、修改、取消行程，先問我</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：它可以先看你的行事曆幫你整理，但要新增、改時間或取消，先問過你。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="schedule" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="money">
+<button type="button" class="rule-toggle" data-rule-toggle="money" aria-pressed="true" aria-label="花錢、訂東西、訂位，先問我，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">花錢、訂東西、訂位，先問我</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：它先把選項和價格整理給你看，你確認才訂，不會自己刷下去。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="money" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="delete">
+<button type="button" class="rule-toggle" data-rule-toggle="delete" aria-pressed="true" aria-label="刪除檔案或任何資料，先問我，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">刪除檔案或任何資料，先問我</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：它覺得沒用的檔案，先列出來給你看，你說刪才刪。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="delete" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="third">
+<button type="button" class="rule-toggle" data-rule-toggle="third" aria-pressed="true" aria-label="把我的資料傳給第三方，先問我，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">把我的資料傳給第三方，先問我</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：要把你的檔案、名單或個人資料交給其他服務或別人之前，先講清楚給誰、為什麼。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="third" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="connector">
+<button type="button" class="rule-toggle" data-rule-toggle="connector" aria-pressed="true" aria-label="連工具只連真的會用的，一個一個來，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">連工具只連真的會用的，一個一個來</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：貼上設定不會自己連上信箱；之後要連哪個工具，你一個一個授權，沒用到的不要開。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="connector" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="readonly">
+<button type="button" class="rule-toggle" data-rule-toggle="readonly" aria-pressed="true" aria-label="能看信，不等於能寄信，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">能看信，不等於能寄信</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：先讓它看和整理就好；要寄送、寫入或改資料，另外先問你。讀取和寫入分開。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="readonly" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="disconnect">
+<button type="button" class="rule-toggle" data-rule-toggle="disconnect" aria-pressed="true" aria-label="不用了就斷開，權限不是一輩子，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">不用了就斷開，權限不是一輩子</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：連了卻沒在用的工具，提醒你斷開；之後需要再連回來就好。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="disconnect" hidden>一鍵補回去</button>
+</div>
+<div class="check-item rule-card is-done" data-rule-card="password">
+<button type="button" class="rule-toggle" data-rule-toggle="password" aria-pressed="true" aria-label="密碼和驗證碼，不要貼在對話裡，已勾選，點按取消這一條">
+<span class="rule-box" aria-hidden="true"></span>
+<span class="check-body">
+<span class="check-title">密碼和驗證碼，不要貼在對話裡</span>
+<span class="check-status" data-rule-status>已勾選・會進提示詞</span>
+<span class="check-desc">情境：需要登入時用安全輸入卡；它也不可以叫你把密碼或驗證碼貼在聊天室。</span>
+<span class="check-detail" data-rule-detail></span>
+<span class="rule-hint" data-rule-hint>點卡片可取消這一條</span>
+</span></button>
+<button type="button" class="apply-btn rule-restore" data-rule-restore="password" hidden>一鍵補回去</button>
+</div>
 </div>
 </div>
 
-<div class="check-col">
+<div class="check-col manual-col">
 <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>
-第二層・平台安全</h3>
-<p>提示詞管不到的那一層，要自己到 Muse 設定和各帳號裡做。做完一項勾一項。</p>
-<div class="check-list">
+下面 6 項：你要自己去設定裡做</h3>
+<p>這 6 項提示詞改不了，要你自己到 Muse 設定和各帳號裡動手。做完一項勾一項，不用一次做完。</p>
+<div class="check-list manual-grid">
 <label class="check-item"><input type="checkbox" data-sec-check="platform-training"><span class="check-body">
-<span class="check-title">到 Muse 設定 Data Controls，關閉 AI 訓練</span>
+<span class="check-title">把「用我的對話訓練 AI」關掉</span>
 <span class="check-desc">情境：如果你不想讓對話用於 AI 訓練，要自己去關，寫在提示詞裡沒有用。打開 Muse 設定，找到 <b>Data Controls</b>，把 AI 訓練相關選項關閉。</span></span></label>
 <label class="check-item"><input type="checkbox" data-sec-check="platform-authorizations"><span class="check-body">
-<span class="check-title">定期檢查已授權清單，沒有長期授權最好</span>
+<span class="check-title">看看你給過哪些長期授權，不需要的收回</span>
 <span class="check-desc">情境：長期授權就像給了備用鑰匙，之後不用每次敲門。敏感動作維持「每次跳核准卡問你」，你才看得到它正要做什麼；清單裡不需要的長期授權就收回。</span></span></label>
 <label class="check-item"><input type="checkbox" data-sec-check="platform-disconnect"><span class="check-body">
-<span class="check-title">用不到的連接器，斷開它</span>
-<span class="check-desc">情境：連了卻沒在用的工具，就像一扇一直開著的門。盤點一次已連接的服務，沒在用的直接斷開，之後需要再連回來就好。</span></span></label>
+<span class="check-title">連了卻沒在用的工具，把它斷開</span>
+<span class="check-desc">情境：這是你要自己動手的那一步。盤點一次已連接的服務，沒在用的直接斷開，之後需要再連回來就好。</span></span></label>
 <label class="check-item"><input type="checkbox" data-sec-check="platform-bank"><span class="check-body">
-<span class="check-title">不要連銀行帳戶</span>
+<span class="check-title">銀行帳戶不要連</span>
 <span class="check-desc">情境：查餘額、看帳戶這種事，自己開銀行 app 看就好。最敏感的那道門不要開，AI 不需要碰你的錢。</span></span></label>
 <label class="check-item"><input type="checkbox" data-sec-check="platform-2fa"><span class="check-body">
-<span class="check-title">重要帳號開兩步驟驗證</span>
-<span class="check-desc">情境：信箱、社群這類重要帳號，就算密碼外洩，還有手機核准這第二道門擋著。還沒開的，找個時間逐一打開。</span></span></label>
+<span class="check-title">重要帳號打開兩步驟驗證</span>
+<span class="check-desc">情境：信箱、社群這類重要帳號，除了密碼再多一道手機確認。就算密碼外洩，還有第二道門擋著。還沒開的，找個時間逐一打開。</span></span></label>
 <label class="check-item"><input type="checkbox" data-sec-check="platform-password"><span class="check-body">
-<span class="check-title">密碼只走安全輸入卡，不要貼在聊天室</span>
+<span class="check-title">密碼只填在安全輸入卡，不要貼在聊天室</span>
 <span class="check-desc">情境：需要登入時，用跳出來的安全輸入卡填密碼；任何人或 AI 要你把密碼直接貼在對話裡，先停下來。邀請碼可以分享，密碼不行。</span></span></label>
 </div>
 </div>
-</div>
 
-<p class="check-note" id="secCheckNote" role="status" aria-live="polite"><b>勾完不代表從此絕對安全</b>，平台和帳號的設定都可能隨時間改變。把這份清單當成定期回來走一遍的巡邏路線：授權清單看一眼、沒在用的連接器斷掉、重要帳號的兩步驟驗證還在不在，兩層都顧到，風險就留在你能掌握的範圍裡。</p>
+<p class="check-note" id="secCheckNote" role="status" aria-live="polite"><b>勾完不代表從此絕對安全</b>，平台和帳號的設定都可能隨時間改變。把下面 6 項當成定期回來走一遍的巡邏路線：授權清單看一眼、沒在用的工具斷掉、重要帳號的兩步驟驗證還在不在，風險就留在你能掌握的範圍裡。</p>
 </div>
 </section>
 
@@ -1043,7 +1159,7 @@ html{scroll-behavior:auto}
 <section id="generator" aria-label="提示詞生成器">
 <div class="sec-head"><span class="no">CHAPTER 04</span>
 <h2>彙整總覽：檢查、選工具、複製提示詞</h2></div>
-<p class="lead">最後的提示詞，是由五關<b>修改後的文案原文彙整</b>而成，每段放在對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md 標題下，不會改寫你的文字。這裡是彙整總覽：五段文案同步顯示在這裡，在這裡直接再編輯任一段，也會同步回上面對應的關卡。還沒改的關卡，團長的範本不會放進你的提示詞。語言、語氣、角色、做事方式這些選項，是幫你改文案的捷徑：點選項會即時改寫文案裡對應那一行，文案才是最後進提示詞的內容，改哪邊都同步，提示詞不會另外重複輸出選項。最後選好「陸 你會用到的工具」，按「複製提示詞」貼到 Muse 的對話裡送出，設定就完成了。提示詞結尾還會請 Muse 設定完後主動問你第一件想交給它的事，貼完不會冷場，直接開始第一件任務。</p>
+<p class="lead">最後的提示詞，是由五關<b>修改後的文案原文彙整</b>而成，每段放在對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md 標題下，不會改寫你的文字。這裡是彙整總覽：五段文案同步顯示在這裡，在這裡直接再編輯任一段，也會同步回上面對應的關卡。還沒改的關卡，團長的範本不會放進你的提示詞。語言、語氣、角色、做事方式這些選項，是幫你改文案的捷徑：點選項會即時改寫文案裡對應那一行，文案才是最後進提示詞的內容，改哪邊都同步，提示詞不會另外重複輸出選項。上一章打勾的 9 條安全規矩，會出現在提示詞收尾的【安全規矩】區，取消的就不會出現。最後選好「陸 你會用到的工具」，按「複製提示詞」貼到 Muse 的對話裡送出，設定就完成了。提示詞結尾還會請 Muse 設定完後主動問你第一件想交給它的事，貼完不會冷場，直接開始第一件任務。</p>
 
 <div class="gen-shell">
 <div class="gen-head">
@@ -1429,6 +1545,28 @@ var SHARE_URL = "https://deansolar999.github.io/muse-safe-start/";
 var SHARE_TEXT = "第一次用 Muse\n就安全上手\n五份設定檔\n五位獵人帶路\n鎖鏈一環一環亮起\n誓約先訂好\n夥伴再上工\n邀請碼 7UTC4F\n加入後 48 小時內記得兌換";
 var STORAGE_KEY = "muse-safe-start-v1";
 var quickState = {name:"", tone:"", asst:"", rule:"", ruleLines:[], tools:[], toolsNone:false, toolsAnswered:false, customTool:""};
+/* 9 條安全規矩按鈕：預設全勾，打勾的進提示詞收尾【安全規矩】區 */
+var SAFETY_RULES = [
+{id:"mail", line:"寄信或回訊息給別人之前，先問我", topic:/(寄信|回訊息|傳訊息|寄出|回覆[^，。]*訊息)/},
+{id:"schedule", line:"新增、修改或取消行程之前，先問我", topic:/(行程|行事曆)/},
+{id:"money", line:"花錢、訂東西或訂位之前，先問我", topic:/(花錢|訂東西|訂位|付款|訂餐|購買)/},
+{id:"delete", line:"刪除檔案或任何資料之前，先問我", topic:/(刪除|刪掉)/},
+{id:"third", line:"把我的資料傳給第三方之前，先問我", topic:/(第三方|傳給別人|交給別人|傳[^，。]*資料給|分享[^，。]*資料)/},
+{id:"connector", line:"連接器只連真的會用的工具，一個一個授權；貼上這份設定不會自動連接工具"},
+{id:"readonly", line:"讀取和寫入分開：能看信不等於能寄信，要寄送、寫入或更動資料之前，先問我"},
+{id:"disconnect", line:"不再使用的連接器，主動提醒我斷開，權限不是給了就一輩子"},
+{id:"password", line:"密碼和驗證碼不要貼在對話裡，也不要叫我貼；需要登入時用安全輸入卡"}
+];
+var ASK_KEYWORDS = /(先問|確認後|不要直接|等我確認|我確認|問過我|點頭才)/;
+var WRITE_RISK = /(直接寄|直接寫入|直接修改|直接刪除|不用問就|自行寄|自行寫入|可以自己寄|能直接寄)/;
+function defaultSafetyRules(){
+var o = {};
+SAFETY_RULES.forEach(function(r){ o[r.id] = true; });
+return o;
+}
+var safetyRules = defaultSafetyRules();
+var removedRuleLines = {};
+var lastAgentsText = null;
 var RULE_LINES = {
 all:["寄信或傳訊息給別人之前，一定要先問我","花錢、訂東西或付款之前，一定要先問我","刪除檔案或資料之前，一定要先問我","新增、修改或取消行程之前，一定要先問我"],
 money:["花錢、訂東西或付款之前，一定要先問我"],
@@ -1582,12 +1720,14 @@ goNext(i);
 stepTexts.forEach(function(ta, i){
 ta.addEventListener("input", function(){
 if(overviewTexts[i] && overviewTexts[i].value !== ta.value) overviewTexts[i].value = ta.value;
+if(i === 4) syncSafetyFromAgents(lastAgentsText, ta.value);
 build();
 });
 });
 overviewTexts.forEach(function(ta, i){
 ta.addEventListener("input", function(){
 if(stepTexts[i] && stepTexts[i].value !== ta.value) stepTexts[i].value = ta.value;
+if(i === 4) syncSafetyFromAgents(lastAgentsText, ta.value);
 build();
 });
 });
@@ -1602,7 +1742,8 @@ role:{ring:2, lines:["你是我的個人 AI 助理，負責調度、彙整和品
 work:{ring:4, lines:["日常小事直接做，不用反覆問方向","每件事動手前都先問過我，我確認了才做","大部分事情直接做完再跟我回報結果，只有花錢和刪除這類事要先問"]},
 ask:{ring:4, multi:true, lines:["寄信或傳訊息給別人之前，一定要先問我","花錢、訂東西或付款之前，一定要先問我","刪除檔案或資料之前，一定要先問我","新增、修改或取消行程之前，一定要先問我","對外發布貼文或公開內容之前，一定要先問我","主動聯絡其他人之前，一定要先問我","更換我的虛擬替身或個人檔案之前，一定要先問我"]}
 };
-function setRingText(i, text){
+function setRingText(i, text, opts){
+if(i === 4 && !(opts && opts.skipSafetySync)) syncSafetyFromAgents(lastAgentsText, text);
 if(stepTexts[i]) stepTexts[i].value = text;
 if(overviewTexts[i]) overviewTexts[i].value = text;
 build();
@@ -1665,6 +1806,98 @@ if(hit) rings.push(genLabels[i]);
 return {words:found, rings:rings};
 }
 
+/* ---------- 9 條安全規矩：自動檢查第 5 關文案，打勾進提示詞收尾區 ---------- */
+function ruleById(id){
+for(var i = 0; i < SAFETY_RULES.length; i++){ if(SAFETY_RULES[i].id === id) return SAFETY_RULES[i]; }
+return null;
+}
+function ruleLinesInText(rule, text){
+if(!rule.topic || !text) return [];
+return text.split("\n").map(function(l){ return l.trim(); }).filter(function(l){
+return l !== "" && ASK_KEYWORDS.test(l) &&
+(rule.topic.test(l) || /(每件事|所有事情|任何事)/.test(l));
+});
+}
+function rulePresentInAgents(rule){
+return ruleLinesInText(rule, ringText(4)).length > 0;
+}
+function writeRiskLines(text){
+if(!text) return [];
+return text.split("\n").map(function(l){ return l.trim(); }).filter(function(l){
+return l !== "" && WRITE_RISK.test(l);
+});
+}
+function ruleEffective(rule){
+if(!safetyRules[rule.id]) return false;
+if(rule.id === "readonly" && writeRiskLines(ringText(4)).length) return false;
+return true;
+}
+/* 文案變動時自動重新檢查：新出現的規矩自動打勾，被刪掉的自動取消並跳提醒；
+   本來就不在文案裡的（例如第三方）維持原本勾選，靠收尾區補進提示詞 */
+function syncSafetyFromAgents(prevText, newText){
+if(prevText === null || prevText === undefined) return;
+SAFETY_RULES.forEach(function(rule){
+if(!rule.topic) return;
+var was = ruleLinesInText(rule, prevText).length > 0;
+var now = ruleLinesInText(rule, newText).length > 0;
+if(now && !was){ safetyRules[rule.id] = true; delete removedRuleLines[rule.id]; }
+else if(was && !now){ safetyRules[rule.id] = false; }
+});
+if(writeRiskLines(newText).length && !writeRiskLines(prevText).length){
+safetyRules.readonly = false;
+}
+}
+function safetyPromptLines(){
+var agentsIncluded = isModified(4);
+var agentsText = ringText(4);
+var lines = [];
+SAFETY_RULES.forEach(function(rule){
+if(!ruleEffective(rule)) return;
+if(agentsIncluded && rule.topic && rulePresentInAgents(rule)) return;
+if(agentsIncluded && agentsText.indexOf(rule.line) !== -1) return;
+lines.push(rule.line);
+});
+return lines;
+}
+function toggleSafetyRule(id){
+var rule = ruleById(id);
+if(!rule) return;
+var agents = ringText(4);
+if(id === "readonly" && writeRiskLines(agents).length){
+var keptRisk = agents.split("\n").filter(function(l){ return !WRITE_RISK.test(l.trim()); });
+safetyRules.readonly = true;
+setRingText(4, keptRisk.filter(function(x){ return x.trim() !== ""; }).join("\n"), {skipSafetySync:true});
+return;
+}
+if(ruleEffective(rule)){
+safetyRules[id] = false;
+if(rule.topic){
+var removed = ruleLinesInText(rule, agents);
+if(removed.length){
+removedRuleLines[id] = removed;
+var kept = agents.split("\n").filter(function(l){
+return removed.indexOf(l.trim()) === -1;
+});
+setRingText(4, kept.filter(function(x){ return x.trim() !== ""; }).join("\n"), {skipSafetySync:true});
+return;
+}
+}
+build();
+return;
+}
+safetyRules[id] = true;
+if(rule.topic && !rulePresentInAgents(rule)){
+var addLines = (removedRuleLines[id] && removedRuleLines[id].length) ?
+removedRuleLines[id].slice() : [rule.line];
+delete removedRuleLines[id];
+var base = agents.trim();
+setRingText(4, (base ? base + "\n" : "") + addLines.join("\n"), {skipSafetySync:true});
+return;
+}
+delete removedRuleLines[id];
+build();
+}
+
 /* ---------- 彙整總覽：修改後文案原文 + 工具段落 ---------- */
 function pressedValues(containerId, attr){
 var out = [];
@@ -1698,10 +1931,14 @@ out.push("");
 out.push("【連接器｜工具授權】");
 if(tools.length){
 out.push("・我想連接這些工具（連接器就是讓 AI 能用信箱、行事曆等工具的開關）：" + tools.join("、"));
-out.push("・貼上這份設定不會自動連接這些工具，我會另外一個一個授權給你；還沒授權的，先不要假設你看得到");
-out.push("・一開始先以「讀取」為主；要寄送、寫入或更動資料時，照上面 AGENTS.md 的事前確認規則先問我");
 } else {
-out.push("・我目前先不連接任何工具（連接器就是讓 AI 能用信箱、行事曆等工具的開關），先用對話幫我就好；之後需要時，我會再一個一個授權給你");
+out.push("・我目前先不連接任何工具（連接器就是讓 AI 能用信箱、行事曆等工具的開關），先用對話幫我就好");
+}
+var safetyLines = safetyPromptLines();
+if(safetyLines.length){
+out.push("");
+out.push("【安全規矩｜請寫進 AGENTS.md】");
+safetyLines.forEach(function(line){ out.push("・" + line); });
 }
 out.push("");
 out.push("【設定完成後】");
@@ -1713,6 +1950,8 @@ $("meterText").textContent = "已改好 " + modifiedCount + " / 5 環" + (modifi
 syncState();
 updateDialogue();
 updateQuickUI();
+renderSecurity(tools);
+lastAgentsText = ringText(4);
 saveState();
 }
 
@@ -1735,32 +1974,101 @@ if(al2) al2.textContent = asstName? a + "（你的 Muse）": "小光（範例）
 if(g) g.textContent = "收到，我先把五份設定寫好。之後我會叫你" + u + "，用你定的語氣回話；寄信、花錢、刪東西之前，都會先問你。你確認沒問題，我們就正式開始 — 第一件想交給我的事是什麼？";
 }
 
-/* ---------- 資安檢查清單：勾選跟進度一起本機保存 ---------- */
+/* ---------- 規矩檢查：9 條按鈕自動檢查 + 6 項自己做 ---------- */
 var secChecks = Array.prototype.slice.call(document.querySelectorAll("[data-sec-check]"));
 var secRings = Array.prototype.slice.call(document.querySelectorAll("#secRings i"));
-function updateSecProgress(){
-var done = secChecks.filter(function(c){ return c.checked;}).length;
-var behaviorDone = secChecks.slice(0, 3).filter(function(c){ return c.checked;}).length;
-var platformDone = secChecks.slice(3).filter(function(c){ return c.checked;}).length;
+function ruleDetail(rule, tools, on){
+var present = rule.topic ? rulePresentInAgents(rule) : false;
+if(rule.id === "readonly" && writeRiskLines(ringText(4)).length){
+return "提醒：你的第 5 關文案寫了可以直接寄或寫入，和「先只能看」衝突。按下面按鈕改回先只能看。";
+}
+if(!on){
+return rule.topic ?
+"提醒：這條規矩不見了，不會進提示詞。按「一鍵補回去」，會加回第 5 關文案和提示詞。" :
+"提醒：你取消了這一條，它不會進提示詞。想加回來，點卡片或按「一鍵補回去」。";
+}
+if(rule.topic){
+if(present && isModified(4)) return "頁面檢查到：第 5 關文案裡有這條，已寫進你的規矩。";
+if(present) return "範例文案裡有這條，先幫你勾好；你改第 5 關文案時，頁面會再自動檢查一次。";
+return "第 5 關文案裡還沒有這條，但已勾選，會加進提示詞收尾的【安全規矩】區。";
+}
+if(rule.id === "connector"){
+return tools.length ?
+"頁面看到你選了 " + tools.join("、") + "。貼上設定不會自動連，之後一個一個授權，這句已自動確認並寫進提示詞。" :
+"頁面看到你還沒選工具，這項先幫你勾好。之後要連工具也一個一個來，貼上設定不會自動連。";
+}
+if(rule.id === "readonly"){
+return tools.length ?
+"頁面依你選的工具判斷：先只能看和整理，要寄送、寫入或改資料先問你。這樣算安全，已自動確認。" :
+"還沒選工具也先講好：之後連了工具，先只能看和整理，要寄送或改資料先問你。";
+}
+if(rule.id === "disconnect"){
+return "已勾選，會寫進提示詞提醒它：不用了就提醒你斷開。真正斷開的動作在下面 6 項，你自己去設定做。";
+}
+if(rule.id === "password"){
+return "已勾選，會寫進提示詞：它不可以叫你把密碼或驗證碼貼在對話裡。";
+}
+return "已勾選，會寫進提示詞收尾的【安全規矩】區。";
+}
+function renderSecurity(tools){
+if(!tools) tools = pressedValues("toolChips","data-tool");
+var ruleDone = 0;
+SAFETY_RULES.forEach(function(rule){
+var card = document.querySelector('[data-rule-card="' + rule.id + '"]');
+if(!card) return;
+var on = ruleEffective(rule);
+if(on) ruleDone++;
+card.classList.toggle("is-done", on);
+card.classList.toggle("is-warn", !on);
+var toggle = card.querySelector("[data-rule-toggle]");
+var title = card.querySelector(".check-title").textContent;
+if(toggle){
+toggle.setAttribute("aria-pressed", on ? "true" : "false");
+toggle.setAttribute("aria-label", title + (on ? "，已勾選，點按取消這一條" : "，未勾選，點按補勾這一條"));
+}
+var status = card.querySelector("[data-rule-status]");
+if(status){
+status.textContent = !on ?
+(rule.id === "readonly" && writeRiskLines(ringText(4)).length ? "提醒・文案寫了可以直接寄／寫入" : "提醒・這條規矩不見了") :
+(rule.topic && rulePresentInAgents(rule) ? "已寫進你的規矩" : "已勾選・會進提示詞");
+}
+var detail = card.querySelector("[data-rule-detail]");
+if(detail) detail.textContent = ruleDetail(rule, tools, on);
+var hint = card.querySelector("[data-rule-hint]");
+if(hint) hint.textContent = on ? "點卡片可取消這一條，取消後提示詞裡那一行會消失" : "點卡片可補勾這一條";
+var restore = card.querySelector("[data-rule-restore]");
+if(restore){
+restore.hidden = on;
+restore.textContent = (rule.id === "readonly" && writeRiskLines(ringText(4)).length) ? "改回先只能看" : "一鍵補回去";
+}
+});
+var manualDone = secChecks.filter(function(c){ return c.checked;}).length;
 secChecks.forEach(function(c){
 var item = c.closest(".check-item");
 if(item) item.classList.toggle("is-done", c.checked);
 });
+var done = ruleDone + manualDone;
+var total = SAFETY_RULES.length + secChecks.length;
 secRings.forEach(function(r, i){ r.classList.toggle("on", i < done);});
 var numEl = $("secProgressNum"), txtEl = $("secProgressText");
 if(numEl) numEl.textContent = done;
 if(txtEl){
 txtEl.textContent =
-done === 0 ? "資安檢查：還沒開始，從第一層第一項來吧" :
-done === secChecks.length ? "資安檢查：兩層都檢查完了，鎖鏈與門鎖都顧到了" :
-"資安檢查：已勾 " + done + " / " + secChecks.length +
-"（行為安全 " + behaviorDone + " / 3、平台安全 " + platformDone + " / 6），還剩 " +
-(secChecks.length - done) + " 項";
+done === total ? "規矩都勾好了，自己去設定做的 6 項也完成了" :
+ruleDone < SAFETY_RULES.length ?
+"提醒：安全規矩有 " + (SAFETY_RULES.length - ruleDone) + " 條沒勾，那幾條不會進提示詞（規矩 " + ruleDone + " / 9、自己做 " + manualDone + " / 6）" :
+"安全規矩 9 條都勾好了，會進提示詞；自己去設定做的已完成 " + manualDone + " / 6";
 }
 }
+document.querySelectorAll("[data-rule-toggle]").forEach(function(btn){
+btn.addEventListener("click", function(){ toggleSafetyRule(btn.getAttribute("data-rule-toggle")); });
+});
+document.querySelectorAll("[data-rule-restore]").forEach(function(btn){
+btn.addEventListener("click", function(){ toggleSafetyRule(btn.getAttribute("data-rule-restore")); });
+});
 secChecks.forEach(function(c){
 c.addEventListener("change", function(){
-updateSecProgress();
+renderSecurity();
 saveState();
 });
 });
@@ -1775,6 +2083,8 @@ localStorage.setItem(STORAGE_KEY, JSON.stringify({
 texts: stepTexts.map(function(ta){ return ta.value;}),
 tools: tools,
 checks: secChecks.filter(function(c){ return c.checked;}).map(function(c){ return c.getAttribute("data-sec-check");}),
+safetyRules: safetyRules,
+removedRuleLines: removedRuleLines,
 quick: quickState
 }));
 if(note){
@@ -1815,10 +2125,18 @@ secChecks.forEach(function(c){
 c.checked = data.checks.indexOf(c.getAttribute("data-sec-check"))!== -1;
 });
 }
+if(data && data.safetyRules && typeof data.safetyRules === "object"){
+SAFETY_RULES.forEach(function(rule){
+if(typeof data.safetyRules[rule.id] === "boolean") safetyRules[rule.id] = data.safetyRules[rule.id];
+});
+}
+if(data && data.removedRuleLines && typeof data.removedRuleLines === "object"){
+removedRuleLines = data.removedRuleLines;
+}
 }catch(e){ /* 讀不到保存就從範本開始 */}
+lastAgentsText = ringText(4);
 }
 loadState();
-updateSecProgress();
 build();
 
 /* ---------- 一鍵套用範例 / 身分範本 ---------- */
@@ -1879,10 +2197,12 @@ document.getElementById("toolChips").querySelectorAll(".chip").forEach(function(
 c.setAttribute("aria-pressed","false");
 });
 secChecks.forEach(function(c){ c.checked = false;});
+safetyRules = defaultSafetyRules();
+removedRuleLines = {};
+lastAgentsText = TEMPLATES[4];
 quickState = {name:"", tone:"", asst:"", rule:"", ruleLines:[], tools:[], toolsNone:false, toolsAnswered:false, customTool:""};
 document.querySelectorAll("[data-custom-input]").forEach(function(inp){ inp.value = "";});
 document.querySelectorAll("#toolChips [data-custom-tool]").forEach(function(c){ c.remove();});
-updateSecProgress();
 build();
 suppressSave = false;
 var note = $("saveNote");
