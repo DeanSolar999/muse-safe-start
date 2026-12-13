@@ -22,7 +22,7 @@
 <style>
 :root{
 --bg:#070b16; --bg2:#0a1120; --panel:#0d1526; --panel2:#101b31;
---ink:#ede8da; --ink2:#a9b2c8; --ink3:#75819c;
+--ink:#f2ecdc; --ink2:#ccd4e6; --ink3:#a7b3cc;
 --line:#22304f; --gold-line:rgba(201,162,39,.35);
 --gold:#c9a227; --gold-bright:#e8c766; --gold-pale:#f4e3ae;
 --scarlet:#e0455a; --scarlet-deep:#8e1f30;
@@ -496,9 +496,108 @@ footer .sign{font-family:var(--serif); color:var(--gold-pale); letter-spacing:.1
 html{scroll-behavior:auto}
 *{transition:none!important}
 }
+
+/* ---------------- 本輪優化：閱讀 / 輸出 / 美術 ---------------- */
+/* 小字對比：金色只留標題與重點，內文米白 */
+.lead,.sketch p,.check-desc,.safe-col > p,.check-col > p,.dialogue .dlg-sub,
+.share-panel .share-lead,.invite p,details p,.scenario p,.mode-desc,.q-hint,
+.done-hint,.gen-tip,.fill-sub,.save-note,.apply-note,.rule-hint,.overview-status,
+.hero-meta,.cast .crole,.hero .friend,.hero-invite,.check-note,.safety-cta p,
+.gen-head p,.quick-result .sync-note{color:var(--ink2)}
+.gen-tip,.done-hint,.q-hint,.fill-sub,.save-note,.apply-note,.rule-hint,
+.overview-status,.hero-meta{font-size:.93rem}
+.sec-head .no,.hero-eyebrow,.sketch h4,.scenario h5{color:var(--gold-bright)}
+.step-preview,.share-preview,.example b{color:var(--ink)}
+.check-detail{color:var(--ink2)}
+.rule-card.is-warn .check-detail{color:#ffb3bc}
+.cast .cfile,.step .railfile,legend .lfile{color:var(--ink3)}
+/* 每章白話結論 */
+.chapter-plain{display:flex;gap:12px;align-items:baseline;margin:6px 0 4px;
+font-family:var(--serif);font-weight:700;font-size:clamp(1.05rem,2.6vw,1.22rem);
+line-height:1.65;color:var(--gold-pale);max-width:44em}
+.chapter-plain::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;
+border:3px solid var(--gold-bright);box-shadow:0 0 12px rgba(232,199,102,.55);
+transform:translateY(2px)}
+/* 捲動進度條 + 回到頂部 */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;
+background:rgba(34,48,79,.55);pointer-events:none}
+.scroll-progress i{display:block;height:100%;width:100%;transform-origin:0 50%;
+transform:scaleX(0);background:linear-gradient(90deg,var(--scarlet),var(--gold-bright))}
+.to-top{position:fixed;right:18px;z-index:60;width:52px;height:52px;border-radius:50%;
+bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 18px);
+display:grid;place-content:center;cursor:pointer;font:inherit;font-weight:900;
+font-size:1.25rem;line-height:1;color:#1d1503;
+background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+border:2px solid var(--gold-pale);box-shadow:0 10px 28px rgba(0,0,0,.5),0 0 18px rgba(232,199,102,.35);
+opacity:.6;pointer-events:auto;transform:scale(.82);
+transition:opacity.25s ease,transform.25s ease}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:640px){.to-top{right:14px;width:48px;height:48px}}
+/* 資安兩段式：9 條先看，6 項收合 */
+.stage-label{display:inline-block;margin:0 0 10px;padding:2px 14px;border:1px solid var(--gold-line);
+border-radius:999px;color:var(--gold-bright);font-weight:700;font-size:.88rem;letter-spacing:.1em}
+.manual-details{margin-top:38px;border:1px dashed var(--gold-line);background:rgba(7,11,22,.45);padding:6px 22px 10px}
+.manual-details summary{font-size:1.12rem}
+.manual-details summary .manual-count{margin-left:auto;flex:none;font-family:var(--sans);
+font-size:.9rem;font-weight:700;color:var(--gold-bright);letter-spacing:.04em}
+.manual-details .manual-intro{color:var(--ink2);margin:0 0 18px}
+.manual-details[open]{padding-bottom:24px}
+@media (max-width:640px){.manual-details{padding:4px 16px 8px}}
+/* 資安卡片間距加大 + 卡片化 */
+.rule-grid{gap:18px}
+@media (min-width:900px){.rule-grid{grid-template-columns:1fr 1fr;gap:20px 24px}
+.manual-grid{grid-template-columns:1fr 1fr;gap:18px 24px}}
+.manual-grid{gap:16px}
+.check-item{padding:20px 20px;border:1px solid var(--line);background:rgba(16,27,49,.55)}
+.check-item:hover{border-color:var(--gold-line)}
+.rule-card.is-warn{background:rgba(224,69,90,.08)}
+.check-col > p{margin-bottom:18px}
+/* 漫畫卡光影升級，接近首屏質感 */
+.manga-card{background:linear-gradient(170deg, var(--panel2), var(--panel) 62%)}
+.manga-card{background:radial-gradient(130% 95% at 50% 0%, color-mix(in srgb, var(--char) 24%, transparent), transparent 62%),
+linear-gradient(170deg, var(--panel2), var(--panel) 62%);
+box-shadow:5px 5px 0 rgba(0,0,0,.42), inset 0 1px 0 rgba(244,227,174,.16)}
+.manga-card:hover,.manga-card:focus-visible{
+box-shadow:8px 9px 0 rgba(0,0,0,.45), 0 18px 38px rgba(0,0,0,.45),
+0 0 26px color-mix(in srgb, var(--char) 34%, transparent), inset 0 1px 0 rgba(244,227,174,.22)}
+.card-art{isolation:isolate}
+.card-art svg{filter:saturate(1.18) contrast(1.07)}
+.card-art::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+background:radial-gradient(90% 70% at 50% 18%, rgba(255,240,200,.22), transparent 55%),
+linear-gradient(180deg, rgba(255,255,255,.08), transparent 32%, rgba(0,0,0,.34) 100%)}
+.card-art::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+box-shadow:inset 0 0 0 1px rgba(244,227,174,.14), inset 0 -26px 34px rgba(0,0,0,.38)}
+.panel-no{box-shadow:3px 3px 0 rgba(0,0,0,.4)}
+.card-bubble{box-shadow:0 8px 20px rgba(0,0,0,.42)}
+/* 複製旁截圖提醒 */
+.privacy-reminder{flex:1 1 240px;margin:0;padding:10px 16px;border:1px dashed rgba(224,69,90,.6);
+background:rgba(224,69,90,.07);color:#ffd9de;font-size:.92rem;line-height:1.7}
+.privacy-reminder b{color:#ff9dab}
+/* 貼上後三步驟 */
+.after-steps{margin-top:26px;border-top:1px solid var(--gold-line);padding-top:24px}
+.after-steps h4{margin:0 0 4px;font-family:var(--serif);font-weight:900;font-size:1.28rem;line-height:1.5}
+.after-steps .after-sub{margin:0 0 20px;color:var(--ink2);font-size:.95rem}
+.steps-row{display:grid;gap:16px}
+@media (min-width:820px){.steps-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}}
+.after-step{position:relative;border:1px solid var(--line);background:rgba(16,27,49,.55);padding:22px 22px 18px}
+.after-step .step-ring{width:40px;height:40px;border-radius:50%;border:3px solid var(--gold-bright);
+display:grid;place-content:center;font-family:var(--latin);font-weight:700;color:var(--gold-bright);
+box-shadow:0 0 16px rgba(232,199,102,.4);margin-bottom:12px;background:rgba(7,11,22,.6)}
+.after-step h5{margin:0 0 6px;font-family:var(--serif);font-weight:900;font-size:1.08rem;color:var(--ink)}
+.after-step p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.8}
+@media (min-width:820px){
+.after-step:not(:last-child)::after{content:"›";position:absolute;top:50%;right:-24px;
+transform:translateY(-50%);font-size:1.9rem;font-weight:900;color:var(--gold-bright);z-index:2}}
+.gen-shell .after-steps{margin-top:0;border-top:1px solid var(--line);padding:30px 40px 34px;background:rgba(10,17,32,.45)}
+@media (max-width:760px){.gen-shell .after-steps{padding:24px 22px 28px}}
+.quick-line-count{margin:0;color:var(--gold-bright);font-weight:700;font-size:.93rem}
+@media (prefers-reduced-motion: reduce){.to-top{transition:none}}
 </style>
 
 <!-- ===================== HERO ===================== -->
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
+<button class="to-top" type="button" id="toTopBtn" aria-label="回到頂部">↑</button>
 <header class="hero" id="hero">
 <div class="stage" id="stage" aria-hidden="true">
 <svg class="fallback" width="110" height="640" viewBox="0 0 110 640" focusable="false">
@@ -515,7 +614,7 @@ html{scroll-behavior:auto}
 <p class="hero-eyebrow">新手任務地圖</p>
 <h1>第一次用 Muse<br>就「<span class="safe">安全上手</span>」</h1>
 <p class="sub">不用懂程式，改字就好。</p>
-<p class="friend">把這頁當成你的<b>獵人試驗</b>：五份設定檔，五位角色。先把「你是誰、它該怎麼幫你、什麼事不能自己來」講清楚，你的個人 AI 助理就會像個可靠夥伴一樣上工。趕時間就先走快速版，選完 5 題就有提示詞；想一次設好，就走完整版五關。兩條路最後彙整的是同一份專屬設定提示詞，快速版的答案也會寫回五關，之後回來補完整版接得上。</p>
+<p class="friend">把這頁當成你的<b>獵人試驗</b>：五份設定檔，五位角色。先把「你是誰、它該怎麼幫你、什麼事不能自己來」講清楚，你的個人 AI 助理就會像個可靠夥伴一樣上工。趕時間就先走快速版，選完 5 題就有提示詞；想一次設好，就走完整版五關。快速版先產出約 25 行的精簡提示詞，答案同步寫回五關；之後回來補完整版，再彙整成完整提示詞，接得上不用重填。</p>
 <div class="mode-row">
 <button class="mode-card quick js-quick-start" type="button" aria-controls="quickPanel">
 <span class="mode-time">3<small>分鐘</small></span>
@@ -545,7 +644,8 @@ html{scroll-behavior:auto}
 <!-- ===================== QUICK START ===================== -->
 <section id="quick" aria-label="快速版">
 <div class="sec-head"><span class="no">QUICK START</span>
-<h2>快速版：5 題，3 分鐘，先讓夥伴上工</h2></div>
+<h2>快速版：5 題，3 分鐘，先讓夥伴上工</h2>
+<p class="chapter-plain">白話一句：趕時間就答 5 題，先拿到能用的提示詞，細節之後再補。</p></div>
 <p class="lead">不用先讀完整頁，也不用懂程式，改字就好 — 這裡連字都不用改，<b>點選項就好</b>，不合用再自己填。5 題選完，下面直接生成易讀格式的提示詞，可以複製或下載。你的答案會<b>同步寫回下面五關的文案</b>：稱呼進第 1 關、語氣進第 2 關、助理名字進第 3 關、規矩進第 5 關、工具進總覽區「陸」。之後想補完整版，從五關接著改就好，不用重填。<b>安全規矩可以先跳過</b>：9 條規矩按鈕頁面先幫你全勾好，會寫進提示詞；設定完、貼好提示詞，再回來逐條確認，下面要自己去設定做的 6 項也之後再勾。</p>
 
 <div class="quick-panel" id="quickPanel" hidden>
@@ -638,13 +738,24 @@ html{scroll-behavior:auto}
 
 <div class="quick-result" id="quickResult" hidden>
 <h4>生成好了，這就是你的設定提示詞</h4>
-<p class="sync-note">複製後打開 Muse，開新對話整段貼上送出就好。你的 5 個答案已經<b>同步寫回五關文案</b>，進度也存在這台裝置；之後回來補完整版，從五關接著改，不用重填。<b>安全規矩可以先跳過</b>，9 條規矩已先幫你勾好並寫進提示詞，設定完再回來逐條確認。</p>
+<p class="sync-note">這是精簡版，只留必要區，約 25 行。複製後打開 Muse，開新對話整段貼上送出就好。你的 5 個答案已經<b>同步寫回五關文案</b>，進度也存在這台裝置；之後回來補完整版，從五關接著改，不用重填。<b>安全規矩可以先跳過</b>，9 條規矩已先幫你勾好並寫進提示詞，設定完再回來逐條確認。</p>
+<p class="quick-line-count" id="quickLineCount" role="status" aria-live="polite"></p>
 <pre id="quickOut" aria-label="快速版生成的設定提示詞" tabindex="0"></pre>
 <div class="out-actions">
 <button class="btn btn-gold" type="button" id="quickCopyBtn">複製提示詞</button>
 <button class="btn btn-line" type="button" id="quickDlBtn">下載成文字檔</button>
+<p class="privacy-reminder"><b>分享截圖前，先遮個人資料</b>：稱呼、名字和私人事項不要整段公開貼出。</p>
 </div>
 <p class="copy-note" id="quickNote" role="status" aria-live="polite"></p>
+<div class="after-steps" aria-label="貼上後會發生什麼">
+<h4>貼上後會發生什麼</h4>
+<p class="after-sub">不用猜下一步，照這三步走就好。</p>
+<div class="steps-row">
+<div class="after-step"><span class="step-ring" aria-hidden="true">1</span><h5>貼上送出</h5><p>打開 Muse，開一個新對話，把複製好的提示詞整段貼上送出。</p></div>
+<div class="after-step"><span class="step-ring" aria-hidden="true">2</span><h5>它寫入並複述</h5><p>它把設定分別寫進五份檔案，再用三到五句複述：怎麼稱呼你、什麼語氣、哪些事先問你。</p></div>
+<div class="after-step"><span class="step-ring" aria-hidden="true">3</span><h5>你確認才生效</h5><p>複述沒問題，你回覆確認，設定才正式生效。它會主動問你第一件想交辦的事，直接開始。</p></div>
+</div>
+</div>
 <div class="quick-next">
 <a class="btn btn-ghost" href="#step-1">接著補完整版，從第 1 關開始</a>
 <a class="btn btn-ghost" href="#security-check">設定完回來檢查規矩</a>
@@ -656,7 +767,8 @@ html{scroll-behavior:auto}
 <!-- ===================== QUEST ===================== -->
 <section id="quest" aria-label="闖關進度">
 <div class="sec-head"><span class="no">CHAPTER 01</span>
-<h2>五份檔案，五位獵人</h2></div>
+<h2>五份檔案，五位獵人</h2>
+<p class="chapter-plain">白話一句：五份檔案各管一件事，哪裡不順，改那一份就好。</p></div>
 <p class="lead">Muse 的個人設定不是寫在一個神秘檔案裡，而是分成 <b>5 份小檔案</b>，各管一件事。好處是：哪裡不順，改那一份就好，不用整份重寫。為了好記，我們借《獵人》的五位角色來當比喻 — <b>每份檔案，都像一位獵人的性格</b>。點下面的圖文卡可以直接跳到那一關。每一關尾巴都有一段團長的範例文案，把它改成你自己的，才算完成這一關；改好的文案會一環一環彙整進最後的提示詞。趕時間的話，先走上面的<button class="reset-btn js-quick-start" type="button" style="color:var(--gold-bright);font-size:1em">3 分鐘快速版</button>，答案會寫回這五關，之後再回來補。</p>
 
 <nav class="cast" aria-label="五關漫畫圖文卡，點卡跳到對應任務">
@@ -970,7 +1082,8 @@ html{scroll-behavior:auto}
 <!-- ===================== SAFETY ===================== -->
 <section aria-label="安全規則">
 <div class="sec-head"><span class="no">CHAPTER 02</span>
-<h2>安全上手的核心：先問，再動手</h2></div>
+<h2>安全上手的核心：先問，再動手</h2>
+<p class="chapter-plain">白話一句：安全不用懂技術，重要的事，它先問你再做。</p></div>
 <p class="lead">不用背術語，也不用改什麼系統設定。安全就靠一句話：<b>重要的事，先問你再做</b>。下一章把規矩做成 9 顆按鈕，頁面先幫你全部勾好，你只要看一遍，不想要的點掉就好。打勾的規矩會寫進最後提示詞收尾的【安全規矩】區，貼給你的 Muse；取消的就不會進去，頁面也會提醒你。<b>放心：貼上設定不會自己連上你的信箱或行事曆，工具要你另外一個一個授權才會開。</b></p>
 
 <div class="safety-panel">
@@ -998,8 +1111,9 @@ html{scroll-behavior:auto}
 <!-- ===================== SECURITY CHECK ===================== -->
 <section id="security-check" aria-label="檢查你的規矩">
 <div class="sec-head"><span class="no">CHAPTER 03</span>
-<h2>檢查一下：你的規矩寫好了嗎</h2></div>
-<p class="lead">不用你自己對照找。上面 <b>9 條是寫給 Muse 的規矩</b>，頁面先幫你全部勾好，也會自動檢查第 5 關的文案：文案裡有的，會顯示「已寫進你的規矩」；你把某條刪掉，頁面會跳提醒並取消打勾，按「一鍵補回去」就加回來。你也可以自己點卡片取消，<b>取消的規矩不會進提示詞</b>。打勾的規矩會出現在最後提示詞收尾的【安全規矩】區，預覽、複製、下載都同步。下面 <b>6 項是你要自己去設定裡做的事</b>，頁面沒辦法替你按，做完再勾，這 6 項不會進提示詞。先講實話：<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分顧好。這一章可以先跳過，設定完再回來逐條確認。</p>
+<h2>檢查一下：你的規矩寫好了嗎</h2>
+<p class="chapter-plain">白話一句：先看上面 9 條規矩就好，下面 6 項有空再回來。</p></div>
+<p class="lead">不用你自己對照找。上面 <b>9 條是寫給 Muse 的規矩</b>，頁面先幫你全部勾好，也會自動檢查第 5 關的文案：文案裡有的，會顯示「已寫進你的規矩」；你把某條刪掉，頁面會跳提醒並取消打勾，按「一鍵補回去」就加回來。你也可以自己點卡片取消，<b>取消的規矩不會進提示詞</b>。打勾的規矩會出現在最後提示詞收尾的【安全規矩】區，預覽、複製、下載都同步。下面 <b>6 項收合在第二段</b>，是你自己去設定裡做的事，頁面沒辦法替你按，有空再回來展開，做完再勾，這 6 項不會進提示詞。先講實話：<b>沒有任何一份設定能保證絕對安全</b>，能做的是把自己能控制的部分顧好。這一章可以先跳過，設定完再回來逐條確認。</p>
 
 <div class="check-panel">
 <div class="check-progress" role="status" aria-live="polite">
@@ -1010,6 +1124,7 @@ html{scroll-behavior:auto}
 </div>
 
 <div class="check-col">
+<p class="stage-label">第一段・先看這裡</p>
 <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><circle cx="12" cy="13.5" r="3.2"/><path d="M12 16.7V21"/></svg>
 上面 9 條：寫給 Muse 的規矩</h3>
 <p>建議全部勾好，看一遍就好。不想要哪一條，點卡片取消，提示詞裡那一行會即時消失，頁面也會提醒你；想加回來，再點一次或按「一鍵補回去」。</p>
@@ -1125,10 +1240,9 @@ html{scroll-behavior:auto}
 </div>
 </div>
 
-<div class="check-col manual-col">
-<h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>
-下面 6 項：你要自己去設定裡做</h3>
-<p>這 6 項提示詞改不了，要你自己到 Muse 設定和各帳號裡動手。做完一項勾一項，不用一次做完。</p>
+<details class="manual-details" id="manualDetails">
+<summary><span>第二段・下面 6 項：你要自己去設定裡做，有空再回來</span><span class="manual-count" id="manualCount">已做 0 / 6・點開看</span></summary>
+<p class="manual-intro">這 6 項提示詞改不了，要你自己到 Muse 設定和各帳號裡動手，不會進提示詞。先把上面 9 條規矩和提示詞完成，這一段有空再回來，做完一項勾一項，不用一次做完。</p>
 <div class="check-list manual-grid">
 <label class="check-item"><input type="checkbox" data-sec-check="platform-training"><span class="check-body">
 <span class="check-title">把「用我的對話訓練 AI」關掉</span>
@@ -1149,7 +1263,7 @@ html{scroll-behavior:auto}
 <span class="check-title">密碼只填在安全輸入卡，不要貼在聊天室</span>
 <span class="check-desc">情境：需要登入時，用跳出來的安全輸入卡填密碼；任何人或 AI 要你把密碼直接貼在對話裡，先停下來。邀請碼可以分享，密碼不行。</span></span></label>
 </div>
-</div>
+</details>
 
 <p class="check-note" id="secCheckNote" role="status" aria-live="polite"><b>勾完不代表從此絕對安全</b>，平台和帳號的設定都可能隨時間改變。把下面 6 項當成定期回來走一遍的巡邏路線：授權清單看一眼、沒在用的工具斷掉、重要帳號的兩步驟驗證還在不在，風險就留在你能掌握的範圍裡。</p>
 </div>
@@ -1158,7 +1272,8 @@ html{scroll-behavior:auto}
 <!-- ===================== GENERATOR ===================== -->
 <section id="generator" aria-label="提示詞生成器">
 <div class="sec-head"><span class="no">CHAPTER 04</span>
-<h2>彙整總覽：檢查、選工具、複製提示詞</h2></div>
+<h2>彙整總覽：檢查、選工具、複製提示詞</h2>
+<p class="chapter-plain">白話一句：這裡把你改好的文案彙整成一份提示詞，檢查完複製帶走。</p></div>
 <p class="lead">最後的提示詞，是由五關<b>修改後的文案原文彙整</b>而成，每段放在對應的 USER.md、SOUL.md、IDENTITY.md、MEMORY.md、AGENTS.md 標題下，不會改寫你的文字。這裡是彙整總覽：五段文案同步顯示在這裡，在這裡直接再編輯任一段，也會同步回上面對應的關卡。還沒改的關卡，團長的範本不會放進你的提示詞。語言、語氣、角色、做事方式這些選項，是幫你改文案的捷徑：點選項會即時改寫文案裡對應那一行，文案才是最後進提示詞的內容，改哪邊都同步，提示詞不會另外重複輸出選項。上一章打勾的 9 條安全規矩，會出現在提示詞收尾的【安全規矩】區，取消的就不會出現。最後選好「陸 你會用到的工具」，按「複製提示詞」貼到 Muse 的對話裡送出，設定就完成了。提示詞結尾還會請 Muse 設定完後主動問你第一件想交給它的事，貼完不會冷場，直接開始第一件任務。</p>
 
 <div class="gen-shell">
@@ -1244,11 +1359,21 @@ html{scroll-behavior:auto}
 <div class="out-actions">
 <button class="btn btn-gold" type="button" id="copyBtn">複製提示詞</button>
 <button class="btn btn-line" type="button" id="dlBtn">下載成文字檔</button>
+<p class="privacy-reminder"><b>分享截圖前，先遮個人資料</b>：稱呼、名字和私人事項不要整段公開貼出。</p>
 </div>
 <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
 <p class="gen-tip">複製後，打開 Muse 開一個新對話，把整段貼上送出。它會把設定分別寫進五份檔案，最後用三到五句複述重點；你確認沒問題再回覆它，設定就正式生效。之後哪裡不順，回來把對應那一環的文案改好、重新複製貼上就好。</p>
 </div>
 
+</div>
+<div class="after-steps" aria-label="貼上後會發生什麼">
+<h4>貼上後會發生什麼</h4>
+<p class="after-sub">不用猜下一步，照這三步走就好。</p>
+<div class="steps-row">
+<div class="after-step"><span class="step-ring" aria-hidden="true">1</span><h5>貼上送出</h5><p>打開 Muse，開一個新對話，把複製好的提示詞整段貼上送出。</p></div>
+<div class="after-step"><span class="step-ring" aria-hidden="true">2</span><h5>它寫入並複述</h5><p>它把設定分別寫進五份檔案，再用三到五句複述：怎麼稱呼你、什麼語氣、哪些事先問你。</p></div>
+<div class="after-step"><span class="step-ring" aria-hidden="true">3</span><h5>你確認才生效</h5><p>複述沒問題，你回覆確認，設定才正式生效。它會主動問你第一件想交辦的事，直接開始。</p></div>
+</div>
 </div>
 <div class="dialogue" aria-label="範例對話預覽">
 <h4>設定生效後，它大概會這樣回你</h4>
@@ -1279,7 +1404,8 @@ html{scroll-behavior:auto}
 <!-- ===================== FAQ ===================== -->
 <section aria-label="常見問題">
 <div class="sec-head"><span class="no">CHAPTER 05</span>
-<h2>新手常問的幾件事</h2></div>
+<h2>新手常問的幾件事</h2>
+<p class="chapter-plain">白話一句：卡住先看這裡，多數問題不用重做，改一段就好。</p></div>
 <p class="lead">卡住的時候先看這裡，大部分問題都是小事。</p>
 
 <details>
@@ -2043,6 +2169,13 @@ restore.textContent = (rule.id === "readonly" && writeRiskLines(ringText(4)).len
 }
 });
 var manualDone = secChecks.filter(function(c){ return c.checked;}).length;
+var mc = $("manualCount");
+if(mc) mc.textContent = "已做 " + manualDone + " / 6" +
+(manualDone === 6? "・都完成了": "・有空再回來，點開看");
+var md = $("manualDetails");
+if(md && manualDone > 0 &&!md.getAttribute("data-auto-opened")){
+md.setAttribute("data-auto-opened","1"); md.open = true;
+}
 secChecks.forEach(function(c){
 var item = c.closest(".check-item");
 if(item) item.classList.toggle("is-done", c.checked);
@@ -2249,6 +2382,44 @@ if(quickState.rule) n++;
 if(quickState.toolsAnswered) n++;
 return n;
 }
+
+/* 快速版精簡提示詞：只留必要區，約 25 行；完整版仍用 build() 的彙整版 */
+function buildQuickPrompt(){
+var ruleLines = (quickState.ruleLines && quickState.ruleLines.length)?
+quickState.ruleLines.slice(): [];
+var isEach = quickState.rule === "each";
+var out = [];
+out.push("你好，這是我的個人 AI 設定，請寫進對應檔案，寫好用三到五句複述重點，等我確認再正式生效。");
+out.push("");
+out.push("・叫我" + (quickState.name || "＿＿"));
+out.push("・時間一律用台北時間 UTC+8");
+out.push("");
+out.push("・一律繁體中文，中英文和數字之間加半形空格");
+if(quickState.tone) out.push("・" + quickState.tone);
+out.push("・回覆先講結論，細節我問再補");
+out.push("");
+out.push("・你的名字叫" + (quickState.asst || "＿＿"));
+out.push("・你是我的個人 AI 助理，幫我整理事情、提醒重點");
+out.push("");
+if(!isEach) out.push("・日常小事直接做，不用反覆問方向");
+out.push("・討論和評估的時候只給分析，先不要動手");
+ruleLines.forEach(function(line){ out.push("・" + line);});
+var ruleText = ruleLines.join("\n");
+SAFETY_RULES.forEach(function(rule){
+if(!ruleEffective(rule)) return;
+if(rule.topic && ruleLinesInText(rule, ruleText).length) return;
+if(out.indexOf("・" + rule.line)!== -1) return;
+out.push("・" + rule.line);
+});
+var tools = (quickState.tools || []).slice();
+if(tools.length &&!quickState.toolsNone){
+out.push("・我想連接：" + tools.join("、") + "（先給讀取，寫入另外先問我）");
+} else {
+out.push("・先不連任何工具，之後一個一個授權");
+}
+out.push("設定完成並經我確認後，請主動問我：第一件想交給你的事是什麼？");
+return out.join("\n");
+}
 function updateQuickUI(){
 var answered = quickAnsweredCount();
 document.querySelectorAll("[data-q]").forEach(function(chip){
@@ -2274,9 +2445,14 @@ var status = $("quickStatus");
 if(status) status.textContent = answered === 0 ? "開始快速版 →" :
 answered === 5 ? "已完成，點此看生成的提示詞 →" :
 "已答 " + answered + " / 5，點此接著填 →";
-var result = $("quickResult"), out = $("quickOut"), prompt = $("promptOut");
-if(result) result.hidden = answered !== 5;
-if(out && prompt) out.textContent = prompt.textContent;
+var result = $("quickResult"), out = $("quickOut");
+if(result) result.hidden = answered!== 5;
+if(out){
+out.textContent = answered === 5? buildQuickPrompt(): "";
+var lc = $("quickLineCount");
+if(lc) lc.textContent = answered === 5?
+"精簡版共 " + out.textContent.split("\n").length + " 行，只留必要區；打勾的安全規矩都在裡面。": "";
+}
 }
 function ringIsClean(i){
 var t = ringText(i).trim();
@@ -2448,14 +2624,12 @@ if(title) setTimeout(function(){ title.focus({preventScroll:true}); }, reducedMo
 var quickCopyBtn = $("quickCopyBtn"), quickDlBtn = $("quickDlBtn");
 if(quickCopyBtn){
 quickCopyBtn.addEventListener("click", function(){
-if(!leftoverGuard($("quickNote"))) return;
-copyText($("promptOut").textContent, $("quickNote"), "複製好了！打開 Muse 開新對話，貼上送出就好。");
+copyText($("quickOut").textContent, $("quickNote"), "複製好了！打開 Muse 開新對話，貼上送出就好。");
 });
 }
 if(quickDlBtn){
 quickDlBtn.addEventListener("click", function(){
-if(!leftoverGuard($("quickNote"))) return;
-var blob = new Blob([$("promptOut").textContent], {type:"text/plain;charset=utf-8"});
+var blob = new Blob([$("quickOut").textContent], {type:"text/plain;charset=utf-8"});
 var a = document.createElement("a");
 a.href = URL.createObjectURL(blob);
 a.download = "我的Muse設定提示詞.txt";
@@ -2518,6 +2692,29 @@ copyShareBtn.addEventListener("click", function(){
 copyText(SHARE_TEXT + "\n" + SHARE_URL, $("shareNote"), "分享文案複製好了，貼到 LINE 群組或 Facebook 就能用。");
 });
 }
+
+/* ---------- 捲動進度條 + 回到頂部 ---------- */
+(function(){
+var bar = $("scrollProgressBar"), btn = $("toTopBtn");
+if(!bar &&!btn) return;
+var ticking = false;
+function update(){
+ticking = false;
+var doc = document.documentElement;
+var max = doc.scrollHeight - window.innerHeight;
+var y = window.scrollY || doc.scrollTop || 0;
+if(bar) bar.style.transform = "scaleX(" + (max > 0? Math.min(1, Math.max(0, y / max)): 0) + ")";
+if(btn) btn.classList.toggle("show", y > 600);
+}
+window.addEventListener("scroll", function(){
+if(!ticking){ ticking = true; window.requestAnimationFrame(update);}
+}, {passive:true});
+window.addEventListener("resize", update);
+update();
+if(btn) btn.addEventListener("click", function(){
+window.scrollTo({top:0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches? "auto": "smooth"});
+});
+})();
 $("dlBtn").addEventListener("click", function(){
 if(!leftoverGuard($("copyNote"))) return;
 var blob = new Blob([$("promptOut").textContent], {type:"text/plain;charset=utf-8"});
